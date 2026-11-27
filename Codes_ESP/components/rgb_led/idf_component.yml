@@ -1,0 +1,4 @@
+description: On-board WS2812 RGB LED wrapper
+dependencies:
+  idf: ">=5.3"
+  espressif/led_strip: "^3.0.0"

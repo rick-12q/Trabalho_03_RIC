@@ -1,0 +1,15 @@
+# ESP-IDF build output
+build/
+sdkconfig.old
+
+# Downloaded registry components (esp-sr, esp-dl, led_strip, ...).
+# They're re-downloaded on build using dependencies.lock
+managed_components/
+
+# Editor / IDE
+.vscode/
+.idea/
+.cache/
+.clangd
+*.swp
+.DS_Store

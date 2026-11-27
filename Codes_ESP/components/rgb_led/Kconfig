@@ -1,0 +1,17 @@
+menu "RGB LED (WS2812)"
+
+    config VA_RGB_LED_GPIO
+        int "On-board RGB LED GPIO"
+        default 48
+        help
+            ESP32-S3-DevKitC-1 v1.0: GPIO 48. v1.1: GPIO 38. Check the silkscreen
+            or your board's schematic (look for "RGB" or "WS2812").
+
+    config VA_RGB_LED_BRIGHTNESS
+        int "Brightness for named colors (1-255)"
+        range 1 255
+        default 40
+        help
+            WS2812s are very bright; 40 is comfortable to look at.
+
+endmenu

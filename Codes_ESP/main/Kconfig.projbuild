@@ -1,0 +1,18 @@
+menu "Voice Assistant App"
+
+    config VA_LIGHT_GPIO
+        int "GPIO driven by 'turn on/off the light'"
+        default 2
+
+    config VA_STATUS_LED_GPIO
+        int "Status LED GPIO (on while listening for a command, -1 = none)"
+        default -1
+
+    config VA_RGB_SHOWS_LISTENING
+        bool "Flash the RGB LED white while listening for a command"
+        default n
+        help
+            Gives visual feedback after the wake word. The LED goes back to the
+            color it had (or to the new color you asked for) afterwards.
+
+endmenu

@@ -1,0 +1,14 @@
+menu "Voice Engine (ESP-SR)"
+
+    config VA_COMMAND_TIMEOUT_MS
+        int "How long to listen for a command after the wake word (ms)"
+        default 6000
+
+    config VA_WAKENET_AGGRESSIVE
+        bool "Aggressive wake word detection (more sensitive)"
+        default y
+        help
+            Uses WakeNet DET_MODE_95: detects the wake word more easily, with a few
+            more false wake-ups. Turn off for DET_MODE_90 (stricter).
+
+endmenu
