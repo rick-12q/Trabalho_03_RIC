@@ -69,6 +69,9 @@ class AckBody(BaseModel):
     command_id: str
     ok: bool = True
 
+class SimulatorButtonBody(BaseModel):
+    state: bool
+
 class VoiceEvent(BaseModel):
     device_id: str
     phrase: str
@@ -173,6 +176,19 @@ def simulator_start():
 def simulator_stop():
     state["simulator_running"] = False
     return {"ok": True, "running": False}
+
+@app.post("/api/simulator/button")
+def simulator_button(body: SimulatorButtonBody):
+    if state["source"] != "simulator":
+        raise HTTPException(409, "Selecione o simulador antes de alterar o botão virtual")
+    device = state["devices"].setdefault(SIM_ID, {})
+    device["button_state"] = body.state
+    device["last_seen"] = now()
+    return {
+        "ok": True,
+        "button_state": body.state,
+        "device_id": SIM_ID
+    }
 
 @app.on_event("startup")
 async def simulator_loop():
