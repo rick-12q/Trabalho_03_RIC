@@ -1,0 +1,14 @@
+# Hotspot credentials (never commit real Wi-Fi credentials)
+hotspot_config.h
+
+# PlatformIO / ESP-IDF build files
+firmware/esp32s3_voice_platformio/.pio/
+firmware/esp32s3_voice_platformio/build/
+firmware/esp32s3_voice_platformio/sdkconfig
+firmware/esp32s3_voice_platformio/sdkconfig.old
+firmware/esp32s3_voice_platformio/managed_components/
+
+# Python environment and local backend settings
+backend/.venv/
+backend/__pycache__/
+backend/.env
