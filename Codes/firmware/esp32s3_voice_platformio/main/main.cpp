@@ -3,7 +3,7 @@
 #include "esp_event.h"
 #include "esp_netif.h"
 #include "esp_wifi_default.h"
-#include "lwip/inet.h"
+#include "lwip/ip4_addr.h"
 #include "esp_wifi.h"
 #include "esp_mac.h"
 #include "nvs_flash.h"
