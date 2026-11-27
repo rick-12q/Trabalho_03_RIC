@@ -1,0 +1,204 @@
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+from dotenv import load_dotenv
+from pathlib import Path
+from collections import deque
+from datetime import datetime, timezone
+import asyncio, os, random, uuid
+
+BASE = Path(__file__).resolve().parent
+load_dotenv(BASE / ".env")
+
+app = FastAPI(title=os.getenv("APP_NAME", "ESP32 Voice Control"))
+app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
+
+REAL_ID = os.getenv("REAL_DEVICE_ID", "esp32-001")
+SIM_ID = os.getenv("SIMULATOR_DEVICE_ID", "esp32-simulator-001")
+TIMEOUT = int(os.getenv("DEVICE_TIMEOUT_SECONDS", "12"))
+state = {
+    "source": os.getenv("ACTIVE_SOURCE", "simulator"),
+    "devices": {},
+    "led": False,
+    "button_state": False,
+    "commands": deque(maxlen=100),
+    "history": deque(maxlen=500),
+    "events": deque(maxlen=100),
+    "simulator_running": False,
+}
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+def active_id():
+    return SIM_ID if state["source"] == "simulator" else REAL_ID
+
+def device_online(device_id):
+    d = state["devices"].get(device_id)
+    if not d or not d.get("last_seen"):
+        return False
+    try:
+        age = (datetime.now(timezone.utc) - datetime.fromisoformat(d["last_seen"])).total_seconds()
+        return age <= TIMEOUT
+    except Exception:
+        return False
+
+class SourceBody(BaseModel):
+    source: str
+
+class Telemetry(BaseModel):
+    device_id: str
+    temperature: float = 24.0
+    humidity: float = 55.0
+    pressure: float = 1013.0
+    button_state: bool = False
+    led_state: bool | None = None
+    rssi: int | None = None
+
+class LedBody(BaseModel):
+    state: bool
+
+class CommandBody(BaseModel):
+    command: str = "led"
+    state: bool
+    origin: str = "panel"
+
+class AckBody(BaseModel):
+    device_id: str
+    command_id: str
+    ok: bool = True
+
+class VoiceEvent(BaseModel):
+    device_id: str
+    phrase: str
+    action: str
+
+@app.get("/", response_class=HTMLResponse)
+def home():
+    return (BASE / "static" / "index.html").read_text(encoding="utf-8")
+
+@app.get("/api/status")
+def status():
+    did = active_id()
+    d = state["devices"].get(did, {})
+    return {
+        "source": state["source"], "device_id": did,
+        "online": device_online(did), "last_seen": d.get("last_seen"),
+        "led_state": state["led"] if state["source"] == "simulator" else d.get("led_state", state["led"]),
+        "button_state": d.get("button_state", False),
+        "simulator_running": state["simulator_running"],
+        "temperature": d.get("temperature"), "humidity": d.get("humidity"),
+        "pressure": d.get("pressure"), "rssi": d.get("rssi"),
+    }
+
+@app.post("/api/source")
+def set_source(body: SourceBody):
+    if body.source not in ("simulator", "real"):
+        raise HTTPException(400, "source deve ser simulator ou real")
+    state["source"] = body.source
+    return status()
+
+@app.post("/api/telemetry")
+def telemetry(body: Telemetry):
+    payload = body.model_dump()
+    payload["last_seen"] = now()
+    state["devices"][body.device_id] = payload
+    if body.device_id == active_id() and body.led_state is not None:
+        state["led"] = body.led_state
+    state["history"].append({"timestamp": now(), **payload})
+    return {"ok": True}
+
+@app.get("/api/telemetry/latest")
+def latest():
+    return state["devices"].get(active_id(), {})
+
+@app.get("/api/telemetry/history")
+def history(limit: int = 100):
+    return list(state["history"])[-max(1, min(limit, 500)):]
+
+@app.post("/api/commands")
+def create_command(body: CommandBody):
+    if body.command != "led":
+        raise HTTPException(400, "Comando não suportado neste exemplo")
+    cmd = {
+        "command_id": str(uuid.uuid4()), "device_id": active_id(),
+        "command": body.command, "state": body.state,
+        "origin": body.origin, "created_at": now(), "status": "pending"
+    }
+    state["commands"].append(cmd)
+    if state["source"] == "simulator":
+        state["led"] = body.state
+        d = state["devices"].setdefault(SIM_ID, {})
+        d.update({"led_state": body.state, "last_seen": now()})
+        cmd["status"] = "executed"
+        cmd["executed_at"] = now()
+        state["events"].appendleft({"time": now(), "text": f"LED {'ligado' if body.state else 'desligado'} pelo {body.origin}"})
+    return {"ok": True, "command": cmd}
+
+@app.post("/api/actuators/led")
+def led(body: LedBody):
+    return create_command(CommandBody(command="led", state=body.state, origin="panel"))
+
+@app.get("/api/device/commands")
+def device_commands(device_id: str):
+    pending = [c for c in state["commands"] if c["device_id"] == device_id and c["status"] == "pending"]
+    return {"commands": pending}
+
+@app.post("/api/device/ack")
+def ack(body: AckBody):
+    for c in state["commands"]:
+        if c["command_id"] == body.command_id and c["device_id"] == body.device_id:
+            c["status"] = "executed" if body.ok else "failed"
+            c["ack_at"] = now()
+            return {"ok": True}
+    raise HTTPException(404, "Comando não encontrado")
+
+@app.post("/api/events/voice")
+def voice_event(body: VoiceEvent):
+    event = {"time": now(), "device_id": body.device_id, "phrase": body.phrase, "action": body.action}
+    state["events"].appendleft(event)
+    return {"ok": True}
+
+@app.get("/api/events")
+def events():
+    return list(state["events"])
+
+@app.post("/api/simulator/start")
+def simulator_start():
+    state["simulator_running"] = True
+    return {"ok": True, "running": True}
+
+@app.post("/api/simulator/stop")
+def simulator_stop():
+    state["simulator_running"] = False
+    return {"ok": True, "running": False}
+
+@app.on_event("startup")
+async def simulator_loop():
+    async def loop():
+        while True:
+            if state["source"] == "simulator" and state["simulator_running"]:
+                d = state["devices"].get(SIM_ID, {})
+                led_state = state["led"]
+                payload = Telemetry(
+                    device_id=SIM_ID,
+                    temperature=round(23.5 + random.uniform(-0.5, 0.8), 1),
+                    humidity=round(52 + random.uniform(-2, 2), 1),
+                    pressure=round(1012 + random.uniform(-1, 1), 1),
+                    button_state=d.get("button_state", False),
+                    led_state=led_state,
+                    rssi=-45
+                )
+                telemetry(payload)
+            await asyncio.sleep(2)
+    asyncio.create_task(loop())
+
+@app.get("/api/links")
+def links():
+    return {
+        "repo": os.getenv("PANEL_REPOSITORY_URL", ""),
+        "report": os.getenv("PANEL_REPORT_URL", ""),
+        "node": os.getenv("NODE_RED_URL", ""),
+        "nora": os.getenv("SMART_NORA_URL", "")
+    }

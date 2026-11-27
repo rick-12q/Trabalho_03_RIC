@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1118"><title>Casa | IoT Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar glass">
+    <a class="brand" href="#"><span class="brand-mark">⌂</span><span>habitat<span class="brand-dot">.</span><small>SMART CONTROL</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <nav>
+      <button class="nav-item active" data-page="home"><span>⌂</span> Visão geral</button>
+      <button class="nav-item" data-page="config"><span>◈</span> Configurações</button>
+      <button class="nav-item" data-page="links"><span>↗</span> Acessos</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="mini-status"><i id="sideDot"></i><span id="sideStatus">Verificando dispositivo</span></div>
+      <div class="profile"><div class="avatar">Io</div><div><b>IoT Workspace</b><small>Local network</small></div><span class="more">···</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">SMART HOME / CONTROL CENTER</div><h1 id="pageTitle">Visão geral</h1></div>
+      <div class="top-actions"><span class="network-pill"><i id="topDot"></i><span id="topStatus">Offline</span></span><button class="icon-btn" id="refreshBtn" title="Atualizar">↻</button></div>
+    </header>
+
+    <section class="page active" id="page-home">
+      <div class="welcome-row"><div><p class="muted">AMBIENTE PRINCIPAL</p><h2>Olá. Tudo sob controle.</h2><p class="muted">Acompanhe sua casa e controle os dispositivos em tempo real.</p></div><div class="date-chip" id="clock">--:--</div></div>
+      <div class="metric-grid">
+        <article class="metric glass"><div class="metric-head"><span>Temperatura</span><span class="metric-icon warm">⌁</span></div><div class="metric-value"><strong id="temperature">--</strong><small>°C</small></div><div class="metric-foot">Ambiente interno</div></article>
+        <article class="metric glass"><div class="metric-head"><span>Umidade</span><span class="metric-icon blue">◌</span></div><div class="metric-value"><strong id="humidity">--</strong><small>%</small></div><div class="metric-foot">Umidade relativa</div></article>
+        <article class="metric glass"><div class="metric-head"><span>Pressão</span><span class="metric-icon violet">⌁</span></div><div class="metric-value"><strong id="pressure">--</strong><small>hPa</small></div><div class="metric-foot">Pressão atmosférica</div></article>
+        <article class="metric glass"><div class="metric-head"><span>Conectividade</span><span class="metric-icon green">⌁</span></div><div class="metric-value"><strong id="connection">--</strong></div><div class="metric-foot" id="lastSeen">Aguardando dados</div></article>
+      </div>
+
+      <div class="content-grid">
+        <article class="house-card glass">
+          <div class="section-head"><div><span class="eyebrow">MAPA DO AMBIENTE</span><h3>Sua casa conectada</h3></div><span class="live-label"><i></i> LIVE</span></div>
+          <div class="house-wrap">
+            <svg class="house-svg" viewBox="0 0 620 360" role="img" aria-label="Ilustração de uma casa inteligente com luzes e sensores">
+              <defs><linearGradient id="wall" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#344653"/><stop offset="1" stop-color="#1c2a35"/></linearGradient><linearGradient id="roof" x1="0" x2="1"><stop stop-color="#526776"/><stop offset="1" stop-color="#263b49"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+              <ellipse cx="310" cy="319" rx="245" ry="19" fill="#050a0f" opacity=".45"/>
+              <path d="M92 145 L310 30 L528 145 L500 164 L310 63 L120 164Z" fill="url(#roof)" stroke="#718492" stroke-width="2"/>
+              <path d="M120 157 L310 70 L500 157 L500 295 L120 295Z" fill="url(#wall)" stroke="#607483" stroke-width="2"/>
+              <path d="M310 70 L500 157 L500 295 L310 295Z" fill="#172630" opacity=".6"/>
+              <path d="M100 145 L310 32 L520 145" fill="none" stroke="#8da0ad" stroke-width="4" stroke-linecap="round"/>
+              <rect x="160" y="183" width="90" height="74" rx="5" fill="#13232d" stroke="#77909e" stroke-width="3"/>
+              <path d="M205 183V257M160 220H250" stroke="#78909c" stroke-width="3"/>
+              <rect x="365" y="183" width="90" height="74" rx="5" fill="#13232d" stroke="#77909e" stroke-width="3"/>
+              <path d="M410 183V257M365 220H455" stroke="#78909c" stroke-width="3"/>
+              <path id="windowGlow" d="M163 186H247V254H163Z M368 186H452V254H368Z" fill="#f6c96c" opacity=".12"/>
+              <path d="M270 295V218Q310 175 350 218V295Z" fill="#0d1820" stroke="#8295a1" stroke-width="3"/>
+              <circle cx="337" cy="257" r="4" fill="#e7b95c"/>
+              <rect x="286" y="118" width="48" height="30" rx="6" fill="#15242e" stroke="#738895" stroke-width="2"/>
+              <circle cx="310" cy="133" r="5" fill="#7dd7b0"/><path d="M310 112V101M299 133H288M321 133H332" stroke="#7dd7b0" stroke-width="2"/>
+              <g id="lamp" class="lamp"><path d="M310 157V176" stroke="#d9c18b" stroke-width="3"/><path d="M294 177Q310 158 326 177L319 188H301Z" fill="#e8c46f"/><circle cx="310" cy="181" r="25" fill="#f6cb6c" opacity=".15" filter="url(#glow)"/></g>
+              <g transform="translate(90 272)"><rect width="25" height="25" rx="6" fill="#172b36" stroke="#68808d"/><circle cx="12.5" cy="12.5" r="5" fill="#7dd7b0"/></g>
+              <g transform="translate(505 272)"><rect width="25" height="25" rx="6" fill="#172b36" stroke="#68808d"/><circle cx="12.5" cy="12.5" r="5" fill="#7dd7b0"/></g>
+              <path d="M65 306H555" stroke="#718492" stroke-width="2" opacity=".4"/>
+            </svg>
+            <div class="house-telemetry" aria-label="Leituras dos sensores instalados na casa">
+              <div class="house-sensor temperature-sensor"><span class="sensor-symbol">⌁</span><div><small>TEMPERATURA INTERNA</small><strong><span id="houseTemperature">--</span> <small>°C</small></strong></div><i id="temperatureSensorDot"></i></div>
+              <div class="house-sensor humidity-sensor"><span class="sensor-symbol">◌</span><div><small>UMIDADE DO AMBIENTE</small><strong><span id="houseHumidity">--</span> <small>%</small></strong></div><i id="humiditySensorDot"></i></div>
+              <div class="house-sensor pressure-sensor"><span class="sensor-symbol">⌖</span><div><small>PRESSÃO ATMOSFÉRICA</small><strong><span id="housePressure">--</span> <small>hPa</small></strong></div><i id="pressureSensorDot"></i></div>
+            </div>
+            <div class="house-sensor-footer"><span id="sensorSourceLabel">Origem: aguardando dispositivo</span><span id="sensorUpdateLabel">Sem leitura recebida</span></div>
+            <div class="house-legend"><span><i class="legend-dot amber"></i> Iluminação</span><span><i class="legend-dot mint"></i> Sensores</span><span><i class="legend-dot gray"></i> Atuadores</span></div>
+          </div>
+        </article>
+        <article class="control-card glass">
+          <div class="section-head"><div><span class="eyebrow">ATUADORES</span><h3>Controles rápidos</h3></div><span class="device-tag">ESP32-S3</span></div>
+          <div class="actuator-row"><div class="actuator-symbol bulb" id="bulbIcon">✦</div><div class="actuator-info"><b>Luz interna</b><small id="ledText">Desligada</small></div><button class="toggle" id="ledToggle" aria-label="Alternar LED"><span></span></button></div>
+          <div class="actuator-row"><div class="actuator-symbol button-symbol">●</div><div class="actuator-info"><b>Botão físico</b><small id="buttonText">Não pressionado</small></div><span class="state-chip" id="buttonChip">INATIVO</span></div>
+          <div class="voice-box"><div class="voice-orb">⌁</div><div><b>Comando de voz</b><small>O último comando reconhecido</small><p id="lastVoice">Nenhum comando recebido.</p></div></div>
+        </article>
+      </div>
+      <article class="history-card glass"><div class="section-head"><div><span class="eyebrow">ATIVIDADE</span><h3>Registro de eventos</h3></div><span class="muted tiny">Atualização automática</span></div><div id="eventList" class="event-list"><div class="empty">Nenhum evento registrado ainda.</div></div></article>
+    </section>
+
+    <section class="page" id="page-config">
+      <div class="page-intro"><span class="eyebrow">SYSTEM PREFERENCES</span><h2>Configurações</h2><p class="muted">Escolha a origem dos dados e gerencie a comunicação com a placa.</p></div>
+      <div class="config-grid">
+        <article class="glass config-panel"><div class="section-head"><div><span class="eyebrow">DEVICE SOURCE</span><h3>Dispositivo ativo</h3></div><span class="status-indicator" id="configIndicator"></span></div>
+          <label class="field-label" for="sourceSelect">Origem de telemetria</label><select id="sourceSelect"><option value="simulator">ESP32 virtual (simulador)</option><option value="real">ESP32-S3 físico</option></select>
+          <div class="device-info"><div class="device-icon">▣</div><div><b id="deviceName">esp32-simulator-001</b><small id="deviceDetail">Simulador local</small></div><span class="pill" id="devicePill">OFFLINE</span></div>
+          <div class="button-row"><button class="btn primary" id="applySource">Aplicar origem</button><button class="btn secondary" id="refreshStatus">Verificar conexão</button></div>
+        </article>
+        <article class="glass config-panel"><div class="section-head"><div><span class="eyebrow">VIRTUAL DEVICE</span><h3>Simulador do ESP32</h3></div><span class="sim-tag">LOCAL</span></div>
+          <p class="muted">Gera temperatura, umidade, pressão, estado do botão e LED sem depender da placa física.</p>
+          <div class="sim-state"><span class="pulse-dot"></span><b id="simState">Parado</b><small>intervalo de 2 segundos</small></div>
+          <div class="button-row"><button class="btn primary" id="startSim">Iniciar simulador</button><button class="btn secondary" id="stopSim">Parar</button></div>
+        </article>
+        <article class="glass config-panel"><div class="section-head"><div><span class="eyebrow">VOICE INPUT</span><h3>Voz pelo navegador</h3></div><span class="sim-tag">BETA</span></div>
+          <p class="muted">Usa o reconhecimento de voz do navegador quando disponível. É independente do microfone e da biblioteca embarcada no ESP32.</p>
+          <div class="voice-control"><button class="mic-button" id="micButton">⌁</button><div><b id="micStatus">Microfone desligado</b><small id="micHint">Permita o acesso ao microfone para começar.</small></div></div>
+          <div class="button-row"><button class="btn primary" id="startVoice">Iniciar reconhecimento</button><button class="btn secondary" id="stopVoice">Parar</button></div>
+          <div class="transcript" id="transcript">Aguardando fala…</div>
+        </article>
+        <article class="glass config-panel"><div class="section-head"><div><span class="eyebrow">SERVICE STATUS</span><h3>Serviços</h3></div></div><div class="service-line"><span>Backend API</span><b class="service-ok">● Online</b></div><div class="service-line"><span>ESP32 ativo</span><b id="serviceDevice">● Verificando</b></div><div class="service-line"><span>Node-RED</span><b class="service-neutral">● Configurar URL</b></div><p class="hint">O painel não inicia processos externos do Windows. Inicie o backend pelo terminal; o estado acima verifica a API que está servindo esta página.</p></article>
+      </div>
+    </section>
+
+    <section class="page" id="page-links">
+      <div class="page-intro"><span class="eyebrow">PROJECT RESOURCES</span><h2>Acessos rápidos</h2><p class="muted">Atalhos para os serviços e materiais do projeto.</p></div>
+      <div class="links-grid">
+        <a class="link-card glass" id="repoLink" href="#" target="_blank" rel="noreferrer"><span class="link-icon">⌘</span><div><b>Repositório Git</b><small>Código-fonte e versões</small></div><span>↗</span></a>
+        <a class="link-card glass" id="reportLink" href="#" target="_blank" rel="noreferrer"><span class="link-icon">▤</span><div><b>Relatório</b><small>Documentação técnica</small></div><span>↗</span></a>
+        <a class="link-card glass" id="nodeLink" href="#" target="_blank" rel="noreferrer"><span class="link-icon">⌘</span><div><b>Node-RED</b><small>Fluxos e automações</small></div><span>↗</span></a>
+        <a class="link-card glass" id="noraLink" href="#" target="_blank" rel="noreferrer"><span class="link-icon">⌁</span><div><b>Smart NORA</b><small>Integração com Google Home</small></div><span>↗</span></a>
+      </div>
+      <div class="hint glass">Edite os endereços no arquivo <code>backend/.env</code> e reinicie o servidor para atualizar os links.</div>
+    </section>
+    <footer>HABITAT CONTROL <span>•</span> ESP32-S3 / NODE-RED</footer>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body></html>
