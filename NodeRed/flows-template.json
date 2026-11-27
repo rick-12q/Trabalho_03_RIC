@@ -1,0 +1,1833 @@
+[
+    {
+        "id": "e6637fa400edd658",
+        "type": "tab",
+        "label": "Trabalho 3 RIC",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "f3bd74f11f6268cc",
+        "type": "group",
+        "z": "e6637fa400edd658",
+        "name": "LOG WINDOW",
+        "style": {
+            "stroke": "#ff0000",
+            "fill": "#ffbfbf",
+            "label": true
+        },
+        "nodes": [
+            "5da34836a91691f0",
+            "bd45edc8a41e125e",
+            "ea2841573f05a8b7",
+            "026ce7abf1e7a97c",
+            "9f28124444c9b31c",
+            "d458c3d5d6d7b7f9",
+            "1427fe501e3e3498",
+            "fab64c8d84c50728",
+            "938819dbe1dbca5c"
+        ],
+        "x": 194,
+        "y": 399,
+        "w": 712,
+        "h": 162
+    },
+    {
+        "id": "3b7f7808fe70ecb8",
+        "type": "group",
+        "z": "e6637fa400edd658",
+        "name": "INDICADORES",
+        "style": {
+            "stroke": "#ffC000",
+            "fill": "#ffefbf",
+            "label": true
+        },
+        "nodes": [
+            "9cf04b81d31ad9bd",
+            "6f0972bad0802085",
+            "0b0cb69bea370381",
+            "3af6c9432ee97eef",
+            "76c9ec0a7c3ffb6d",
+            "4f6bae8225cc19ec",
+            "600525f1c2600502",
+            "78ed1d05497b3b09",
+            "fd7d40fc411e1457",
+            "52175a780917a45c",
+            "475cf0c95b51e1a1",
+            "3877c2490984cd05",
+            "7d111d7a7621cb2b"
+        ],
+        "x": 194,
+        "y": 39,
+        "w": 712,
+        "h": 342
+    },
+    {
+        "id": "b42489951554217d",
+        "type": "group",
+        "z": "e6637fa400edd658",
+        "name": "LED onBoard",
+        "style": {
+            "stroke": "#ffff00",
+            "fill": "#ffffbf",
+            "label": true
+        },
+        "nodes": [
+            "93f21fb7b1d1234d",
+            "583da43659b3330e",
+            "ba9120237af8939c",
+            "2e1b784a358799e0",
+            "62ba90d9a3d89555",
+            "1c11bdee204461ec",
+            "0f4b83670fc8c4a2",
+            "dcd6212278dab22b",
+            "43c3ef4c02519d08"
+        ],
+        "x": 994,
+        "y": 579,
+        "w": 892,
+        "h": 222
+    },
+    {
+        "id": "f50499ed5650db1c",
+        "type": "group",
+        "z": "e6637fa400edd658",
+        "name": "INPUT DATA",
+        "style": {
+            "stroke": "#92d04f",
+            "fill": "#e3f3d3",
+            "label": true
+        },
+        "nodes": [
+            "6342936417d62461",
+            "969b477411aab586",
+            "0d0226e4fed042d7",
+            "83e94eb4fd8a2680",
+            "efbcced37d70edb6",
+            "06b1bebf82b11575",
+            "35b577a27b24f792",
+            "158014cb42afab4b",
+            "ed31f6f4f5de9053"
+        ],
+        "x": 994,
+        "y": 399,
+        "w": 892,
+        "h": 162
+    },
+    {
+        "id": "26937763ed8964f4",
+        "type": "group",
+        "z": "e6637fa400edd658",
+        "name": "STATUS DE CONEXÃO",
+        "style": {
+            "label": true,
+            "stroke": "#0070c0",
+            "fill": "#bfdbef"
+        },
+        "nodes": [
+            "d86f53516e0146af",
+            "cf4b524d4be2ba0d",
+            "9e09a132c36ddca2",
+            "9977fcd4636dd917",
+            "20f4196251bfb6db",
+            "7defd8770ebf913c",
+            "d94a224df2df8b1d",
+            "e5f1c9a236250e11",
+            "f34455bfd5f832ca",
+            "9d6ed65acc4f5ffd",
+            "35de5d464465c5e0",
+            "f3d0440559177f50",
+            "37294705ceb56e64",
+            "c1b13a52922a8427",
+            "976a3225a4a5f302"
+        ],
+        "x": 194,
+        "y": 579,
+        "w": 712,
+        "h": 222
+    },
+    {
+        "id": "9d77b1f03c290b2b",
+        "type": "group",
+        "z": "e6637fa400edd658",
+        "name": "DataBase viewer",
+        "style": {
+            "stroke": "#001f60",
+            "fill": "#bfc7d7",
+            "label": true
+        },
+        "nodes": [
+            "951fc7fea3e14e41",
+            "b8352af0e70d3f0e",
+            "f025e687dec3857a",
+            "a29a2d587cb5f367"
+        ],
+        "x": 994,
+        "y": 299,
+        "w": 852,
+        "h": 82
+    },
+    {
+        "id": "7d301d675b0ef2ee",
+        "type": "group",
+        "z": "e6637fa400edd658",
+        "style": {
+            "stroke": "#999999",
+            "stroke-opacity": "1",
+            "fill": "none",
+            "fill-opacity": "1",
+            "label": true,
+            "label-position": "nw",
+            "color": "#767676"
+        },
+        "nodes": [
+            "5b23f0d6b42546ba",
+            "35878a30578e3ac0",
+            "f83c4a60686b8781"
+        ],
+        "x": 994,
+        "y": 199,
+        "w": 852,
+        "h": 82
+    },
+    {
+        "id": "1364620685c5acc0",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-dark",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#2d5002",
+                "baseFont": "Arial Black,Arial Black,Gadget,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#097479",
+                    "value": "#097479",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#2d5002",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#333333",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#579b04",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#555555",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#333333",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#eeeeee",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#2d5002",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#333333",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "Arial Black,Arial Black,Gadget,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "ESP32 Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "true",
+            "allowTempTheme": "false",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "839914c0dac64495",
+        "type": "postgreSQLConfig",
+        "name": "conexao_db",
+        "host": "127.0.0.1",
+        "hostFieldType": "str",
+        "port": 5432,
+        "portFieldType": "num",
+        "database": "esp32_iot",
+        "databaseFieldType": "str",
+        "ssl": "false",
+        "sslFieldType": "bool",
+        "applicationName": "",
+        "applicationNameType": "str",
+        "max": 10,
+        "maxFieldType": "num",
+        "idle": 1000,
+        "idleFieldType": "num",
+        "connectionTimeout": 10000,
+        "connectionTimeoutFieldType": "num",
+        "userFieldType": "cred",
+        "userEnv": "",
+        "passwordFieldType": "cred",
+        "passwordEnv": ""
+    },
+    {
+        "id": "3827f62d045e9de8",
+        "type": "ui_group",
+        "name": "Sobre_assig",
+        "tab": "5220cfc1c15888d0",
+        "order": 1,
+        "disp": false,
+        "width": "18",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "1ea0f3e13ccc4f3a",
+        "type": "ui_group",
+        "name": "Dados do banco",
+        "tab": "d1deb91078b00a19",
+        "order": 1,
+        "disp": false,
+        "width": "20",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "a060f76801deaecf",
+        "type": "ui_group",
+        "name": "BOTAO",
+        "tab": "c9107c3452c30065",
+        "order": 3,
+        "disp": true,
+        "width": "9",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ca48d813fc30e625",
+        "type": "ui_group",
+        "name": "Log viewer",
+        "tab": "284c0b07a7518698",
+        "order": 1,
+        "disp": false,
+        "width": "18",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "787ca6f3c3c3444b",
+        "type": "ui_group",
+        "name": "LED",
+        "tab": "c9107c3452c30065",
+        "order": 2,
+        "disp": true,
+        "width": "9",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "84b6c3a32fce25fc",
+        "type": "ui_group",
+        "name": "SENSORES",
+        "tab": "c9107c3452c30065",
+        "order": 1,
+        "disp": true,
+        "width": "18",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "d1deb91078b00a19",
+        "type": "ui_tab",
+        "name": "SQL EXPLORER",
+        "icon": "storage",
+        "order": 4,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "284c0b07a7518698",
+        "type": "ui_tab",
+        "name": "LOG",
+        "icon": "insert_drive_file",
+        "order": 3,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "c9107c3452c30065",
+        "type": "ui_tab",
+        "name": "DASHBOARD",
+        "icon": "developer_dashboard",
+        "order": 2,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "5220cfc1c15888d0",
+        "type": "ui_tab",
+        "name": "SOBRE",
+        "icon": "github-box",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "2951dc2d25a34149",
+        "type": "ui_spacer",
+        "z": "e6637fa400edd658",
+        "name": "spacer",
+        "group": "787ca6f3c3c3444b",
+        "order": 2,
+        "width": 2,
+        "height": 1
+    },
+    {
+        "id": "13b09b57d27bfc63",
+        "type": "ui_spacer",
+        "z": "e6637fa400edd658",
+        "name": "spacer",
+        "group": "787ca6f3c3c3444b",
+        "order": 4,
+        "width": 1,
+        "height": 1
+    },
+    {
+        "id": "d61a5f2ce9e377f5",
+        "type": "ui_spacer",
+        "z": "e6637fa400edd658",
+        "name": "spacer",
+        "group": "787ca6f3c3c3444b",
+        "order": 6,
+        "width": 5,
+        "height": 1
+    },
+    {
+        "id": "f1cee943bc1bcd96",
+        "type": "ui_spacer",
+        "z": "e6637fa400edd658",
+        "name": "spacer",
+        "group": "1ea0f3e13ccc4f3a",
+        "order": 3,
+        "width": 19,
+        "height": 1
+    },
+    {
+        "id": "6342936417d62461",
+        "type": "http in",
+        "z": "e6637fa400edd658",
+        "g": "f50499ed5650db1c",
+        "name": "ESP32 - Receber Telemetria",
+        "url": "/api/telemetry",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 1140,
+        "y": 440,
+        "wires": [
+            [
+                "969b477411aab586"
+            ]
+        ]
+    },
+    {
+        "id": "969b477411aab586",
+        "type": "json",
+        "z": "e6637fa400edd658",
+        "g": "f50499ed5650db1c",
+        "name": "JSON Converter ",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 1400,
+        "y": 440,
+        "wires": [
+            [
+                "0d0226e4fed042d7"
+            ]
+        ]
+    },
+    {
+        "id": "0d0226e4fed042d7",
+        "type": "function",
+        "z": "e6637fa400edd658",
+        "g": "f50499ed5650db1c",
+        "name": "Processar status da API",
+        "func": "let data = msg.payload;\n\nif (typeof data === \"string\") {\n    try {\n        data = JSON.parse(data);\n    } catch (err) {\n        node.warn(\"Resposta inválida da API /api/status: \" + err.message);\n        return null;\n    }\n}\n\nif (!data || typeof data !== \"object\") {\n    node.warn(\"A API /api/status não retornou um objeto válido.\");\n    return null;\n}\n\nconst source = data.source || flow.get(\"source\") || \"simulator\";\n\nmsg.device_id = data.device_id ||\n    (source === \"real\" ? \"esp32-001\" : \"esp32-simulator-001\");\n\nmsg.temperature = data.temperature == null\n    ? null : Number(data.temperature);\n\nmsg.humidity = data.humidity == null\n    ? null : Number(data.humidity);\n\nmsg.pressure = data.pressure == null\n    ? null : Number(data.pressure);\n\nmsg.button_state = data.button_state === true;\nmsg.led_state = data.led_state === true;\nmsg.timestamp = data.last_seen || data.timestamp || null;\nmsg.source = source;\nmsg.online = data.online === true;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1670,
+        "y": 440,
+        "wires": [
+            [
+                "06b1bebf82b11575"
+            ]
+        ]
+    },
+    {
+        "id": "9cf04b81d31ad9bd",
+        "type": "function",
+        "z": "e6637fa400edd658",
+        "g": "3b7f7808fe70ecb8",
+        "name": "Preparar Temperatura",
+        "func": "msg.payload = msg.temperature;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 100,
+        "wires": [
+            [
+                "600525f1c2600502",
+                "7d111d7a7621cb2b"
+            ]
+        ]
+    },
+    {
+        "id": "6f0972bad0802085",
+        "type": "function",
+        "z": "e6637fa400edd658",
+        "g": "3b7f7808fe70ecb8",
+        "name": "Preparar Umidade",
+        "func": "msg.payload = msg.humidity;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 180,
+        "wires": [
+            [
+                "76c9ec0a7c3ffb6d"
+            ]
+        ]
+    },
+    {
+        "id": "0b0cb69bea370381",
+        "type": "function",
+        "z": "e6637fa400edd658",
+        "g": "3b7f7808fe70ecb8",
+        "name": "Preparar Pressão",
+        "func": "msg.payload = msg.pressure;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 260,
+        "wires": [
+            [
+                "4f6bae8225cc19ec"
+            ]
+        ]
+    },
+    {
+        "id": "3af6c9432ee97eef",
+        "type": "function",
+        "z": "e6637fa400edd658",
+        "g": "3b7f7808fe70ecb8",
+        "name": "Preparar Botão",
+        "func": "if (msg.button_state) {\n    msg.payload = \"PRESSIONADO\";\n} else {\n    msg.payload = \"NÃO PRESSIONADO\";\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 340,
+        "wires": [
+            [
+                "3877c2490984cd05"
+            ]
+        ]
+    },
+    {
+        "id": "83e94eb4fd8a2680",
+        "type": "inject",
+        "z": "e6637fa400edd658",
+        "g": "f50499ed5650db1c",
+        "name": "Clock 2s",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 1100,
+        "y": 480,
+        "wires": [
+            [
+                "35b577a27b24f792"
+            ]
+        ]
+    },
+    {
+        "id": "efbcced37d70edb6",
+        "type": "http request",
+        "z": "e6637fa400edd658",
+        "g": "f50499ed5650db1c",
+        "name": "Consultar status da API FastAPI",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1370,
+        "y": 520,
+        "wires": [
+            [
+                "969b477411aab586",
+                "158014cb42afab4b"
+            ]
+        ]
+    },
+    {
+        "id": "76c9ec0a7c3ffb6d",
+        "type": "ui_gauge",
+        "z": "e6637fa400edd658",
+        "g": "3b7f7808fe70ecb8",
+        "name": "",
+        "group": "84b6c3a32fce25fc",
+        "order": 1,
+        "width": 6,
+        "height": 4,
+        "gtype": "compass",
+        "title": "UMIDADE",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#ca3838",
+            "#e6e600",
+            "#00c800"
+        ],
+        "seg1": "35",
+        "seg2": "70",
+        "diff": false,
+        "className": "",
+        "x": 810,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "4f6bae8225cc19ec",
+        "type": "ui_gauge",
+        "z": "e6637fa400edd658",
+        "g": "3b7f7808fe70ecb8",
+        "name": "",
+        "group": "84b6c3a32fce25fc",
+        "order": 2,
+        "width": 6,
+        "height": 4,
+        "gtype": "compass",
+        "title": "PRESSÃO",
+        "label": "hPa",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "2000",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 810,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "600525f1c2600502",
+        "type": "ui_gauge",
+        "z": "e6637fa400edd658",
+        "g": "3b7f7808fe70ecb8",
+        "name": "",
+        "group": "84b6c3a32fce25fc",
+        "order": 3,
+        "width": 6,
+        "height": 4,
+        "gtype": "compass",
+        "title": "TEMPERATURA",
+        "label": "Grau Celsius",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "50",
+        "colors": [
+            "#ca3838",
+            "#e6e600",
+            "#00c800"
+        ],
+        "seg1": "35",
+        "seg2": "70",
+        "diff": false,
+        "className": "",
+        "x": 790,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "06b1bebf82b11575",
+        "type": "link out",
+        "z": "e6637fa400edd658",
+        "g": "f50499ed5650db1c",
+        "name": "Processamento telemetria OUT",
+        "mode": "link",
+        "links": [
+            "78ed1d05497b3b09",
+            "fd7d40fc411e1457",
+            "52175a780917a45c",
+            "475cf0c95b51e1a1",
+            "fab64c8d84c50728"
+        ],
+        "x": 1835,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "78ed1d05497b3b09",
+        "type": "link in",
+        "z": "e6637fa400edd658",
+        "g": "3b7f7808fe70ecb8",
+        "name": "Processamento telemetria IN",
+        "links": [
+            "06b1bebf82b11575"
+        ],
+        "x": 235,
+        "y": 100,
+        "wires": [
+            [
+                "9cf04b81d31ad9bd"
+            ]
+        ]
+    },
+    {
+        "id": "fd7d40fc411e1457",
+        "type": "link in",
+        "z": "e6637fa400edd658",
+        "g": "3b7f7808fe70ecb8",
+        "name": "Processamento telemetria IN",
+        "links": [
+            "06b1bebf82b11575"
+        ],
+        "x": 235,
+        "y": 180,
+        "wires": [
+            [
+                "6f0972bad0802085"
+            ]
+        ]
+    },
+    {
+        "id": "52175a780917a45c",
+        "type": "link in",
+        "z": "e6637fa400edd658",
+        "g": "3b7f7808fe70ecb8",
+        "name": "Processamento telemetria IN",
+        "links": [
+            "06b1bebf82b11575"
+        ],
+        "x": 235,
+        "y": 260,
+        "wires": [
+            [
+                "0b0cb69bea370381"
+            ]
+        ]
+    },
+    {
+        "id": "475cf0c95b51e1a1",
+        "type": "link in",
+        "z": "e6637fa400edd658",
+        "g": "3b7f7808fe70ecb8",
+        "name": "Processamento telemetria IN",
+        "links": [
+            "06b1bebf82b11575"
+        ],
+        "x": 235,
+        "y": 340,
+        "wires": [
+            [
+                "3af6c9432ee97eef"
+            ]
+        ]
+    },
+    {
+        "id": "3877c2490984cd05",
+        "type": "ui_text",
+        "z": "e6637fa400edd658",
+        "g": "3b7f7808fe70ecb8",
+        "group": "a060f76801deaecf",
+        "order": 1,
+        "width": 9,
+        "height": 3,
+        "name": "",
+        "label": "Estado do Botão:",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "className": "",
+        "style": true,
+        "font": "",
+        "fontSize": 16,
+        "color": "#ffffff",
+        "x": 790,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "7d111d7a7621cb2b",
+        "type": "ui_chart",
+        "z": "e6637fa400edd658",
+        "g": "3b7f7808fe70ecb8",
+        "name": "",
+        "group": "84b6c3a32fce25fc",
+        "order": 4,
+        "width": 18,
+        "height": 6,
+        "label": "TEMPERATURA",
+        "chartType": "line",
+        "legend": "true",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "Aguardando dados",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 790,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "93f21fb7b1d1234d",
+        "type": "function",
+        "z": "e6637fa400edd658",
+        "g": "b42489951554217d",
+        "name": "led control",
+        "func": "const state = msg.payload === true || msg.payload === \"true\";\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\"\n};\n\nmsg.payload = {\n    state: state\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1470,
+        "y": 680,
+        "wires": [
+            [
+                "ba9120237af8939c"
+            ]
+        ]
+    },
+    {
+        "id": "583da43659b3330e",
+        "type": "ui_switch",
+        "z": "e6637fa400edd658",
+        "g": "b42489951554217d",
+        "name": "",
+        "label": "Botão do LED",
+        "tooltip": "Ligar/desligar o LED onBoard",
+        "group": "787ca6f3c3c3444b",
+        "order": 3,
+        "width": 3,
+        "height": 2,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": true,
+        "className": "",
+        "x": 1300,
+        "y": 680,
+        "wires": [
+            [
+                "93f21fb7b1d1234d"
+            ]
+        ]
+    },
+    {
+        "id": "ba9120237af8939c",
+        "type": "http request",
+        "z": "e6637fa400edd658",
+        "g": "b42489951554217d",
+        "name": "Enviar comando do LED à API FastAPI",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:8000/api/actuators/led",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1710,
+        "y": 680,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9d6ed65acc4f5ffd",
+        "type": "inject",
+        "z": "e6637fa400edd658",
+        "g": "26937763ed8964f4",
+        "name": "Clock 3s",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "3",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 300,
+        "y": 760,
+        "wires": [
+            [
+                "f34455bfd5f832ca"
+            ]
+        ]
+    },
+    {
+        "id": "f34455bfd5f832ca",
+        "type": "http request",
+        "z": "e6637fa400edd658",
+        "g": "26937763ed8964f4",
+        "name": "Verificar backend",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:8000/api/status",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 510,
+        "y": 760,
+        "wires": [
+            [
+                "35de5d464465c5e0"
+            ]
+        ]
+    },
+    {
+        "id": "35de5d464465c5e0",
+        "type": "function",
+        "z": "e6637fa400edd658",
+        "g": "26937763ed8964f4",
+        "name": "Verificar Backend",
+        "func": "const dados = msg.payload || {};\n\n// 1. Estado do BACKEND (FastAPI)\nlet backendOnline = true;\n\n// Se a mensagem veio de um nó Catch, houve erro na comunicação\nif (msg.error) {\n    backendOnline = false;\n}\n\n// Se houver código HTTP, verifica se a resposta foi bem-sucedida\nif (msg.statusCode !== undefined) {\n    backendOnline = msg.statusCode >= 200 && msg.statusCode < 400;\n}\n\n// 2. Estado da FONTE DE DADOS (ESP32 ou simulador)\nconst sourceOnline = dados.online === true;\n\n// 3. Estado do simulador\nconst simulatorRunning = dados.simulator_running === true;\n\n// 4. Identificação da fonte\nconst source = dados.source || \"unknown\";\n\n// Montagem da saída\nmsg.topic = \"status_backend\";\n\nmsg.payload = {\n    topic: \"status_backend\",\n\n    // Backend\n    backend_online: backendOnline,\n    backend_status: backendOnline ? \"ONLINE\" : \"OFFLINE\",\n\n    // Fonte de dados\n    source: source,\n    source_online: sourceOnline,\n    source_status: sourceOnline ? \"ONLINE\" : \"OFFLINE\",\n\n    // Simulador\n    simulator_running: simulatorRunning,\n\n    // Dispositivo\n    device_id: dados.device_id || null,\n\n    // Dados recebidos\n    last_seen: dados.last_seen || null,\n    temperature: dados.temperature ?? null,\n    humidity: dados.humidity ?? null,\n    pressure: dados.pressure ?? null,\n    led_state: dados.led_state ?? null,\n    button_state: dados.button_state ?? null,\n    rssi: dados.rssi ?? null\n};\n\n// Indicador visual do nó\nnode.status({\n    fill: !backendOnline ? \"red\" : (sourceOnline ? \"green\" : \"yellow\"),\n    shape: \"dot\",\n    text: !backendOnline\n        ? \"BACKEND OFFLINE\"\n        : (sourceOnline ? \"BACKEND + FONTE ONLINE\" : \"BACKEND ONLINE | FONTE OFFLINE\")\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 730,
+        "y": 760,
+        "wires": [
+            [
+                "f3d0440559177f50"
+            ]
+        ]
+    },
+    {
+        "id": "35b577a27b24f792",
+        "type": "function",
+        "z": "e6637fa400edd658",
+        "g": "f50499ed5650db1c",
+        "name": "preparar URL",
+        "func": "msg.url = \"http://127.0.0.1:8000/api/status\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1120,
+        "y": 520,
+        "wires": [
+            [
+                "efbcced37d70edb6"
+            ]
+        ]
+    },
+    {
+        "id": "2e1b784a358799e0",
+        "type": "inject",
+        "z": "e6637fa400edd658",
+        "g": "b42489951554217d",
+        "name": "CLOCK 2s",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 1110,
+        "y": 620,
+        "wires": [
+            [
+                "62ba90d9a3d89555"
+            ]
+        ]
+    },
+    {
+        "id": "62ba90d9a3d89555",
+        "type": "function",
+        "z": "e6637fa400edd658",
+        "g": "b42489951554217d",
+        "name": "Preparar consulta de status do LED",
+        "func": "msg.url = \"http://127.0.0.1:8000/api/status\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1360,
+        "y": 620,
+        "wires": [
+            [
+                "1c11bdee204461ec"
+            ]
+        ]
+    },
+    {
+        "id": "1c11bdee204461ec",
+        "type": "http request",
+        "z": "e6637fa400edd658",
+        "g": "b42489951554217d",
+        "name": "Consultar status do LED pela API",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1680,
+        "y": 620,
+        "wires": [
+            [
+                "0f4b83670fc8c4a2"
+            ]
+        ]
+    },
+    {
+        "id": "0f4b83670fc8c4a2",
+        "type": "function",
+        "z": "e6637fa400edd658",
+        "g": "b42489951554217d",
+        "name": "extrair estado led",
+        "func": "let data = msg.payload;\n\nif (typeof data === \"string\") {\n    try {\n        data = JSON.parse(data);\n    } catch (err) {\n        node.warn(\"Resposta inválida ao consultar o estado do LED: \" + err.message);\n        return null;\n    }\n}\n\nif (!data || typeof data.led_state !== \"boolean\") {\n    return null;\n}\n\nmsg.payload = data.led_state;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1110,
+        "y": 680,
+        "wires": [
+            [
+                "583da43659b3330e",
+                "dcd6212278dab22b",
+                "43c3ef4c02519d08"
+            ]
+        ]
+    },
+    {
+        "id": "dcd6212278dab22b",
+        "type": "ui_template",
+        "z": "e6637fa400edd658",
+        "g": "b42489951554217d",
+        "group": "787ca6f3c3c3444b",
+        "name": "Indicador LED",
+        "order": 1,
+        "width": 4,
+        "height": 3,
+        "format": "<div style=\"text-align:center; padding:20px;\">\n    <div id=\"led-indicador\" style=\"\n        width:35px;\n        height:35px;\n        margin:auto;\n        border-radius:50%;\n        background-color:#777777;\n        box-shadow:none;\n        transition:background-color 0.5s, box-shadow 0.5s;\n    \"></div>\n\n    <p id=\"led-texto\" style=\"margin-top:12px;\">\n        LED DESLIGADO\n    </p>\n</div>\n\n<script>\n    (function(scope) {\n    let ligado = false;\n    let inicio = null;\n    let animacao = null;\n\n    const velocidade = 12000; // 12 segundos para completar o ciclo\n\n    function misturar(a, b, t) {\n        return a.map((v, i) =>\n            Math.round(v + (b[i] - v) * t)\n        );\n    }\n\n    function corHex(rgb) {\n        return \"#\" + rgb.map(v =>\n            v.toString(16).padStart(2, \"0\")\n        ).join(\"\");\n    }\n\n    function atualizar(tempo) {\n        const bolinha = document.getElementById(\"led-indicador\");\n        const texto = document.getElementById(\"led-texto\");\n\n        if (!bolinha || !texto) {\n            animacao = requestAnimationFrame(atualizar);\n            return;\n        }\n\n        if (!ligado) {\n            bolinha.style.backgroundColor = \"#777777\";\n            bolinha.style.boxShadow = \"none\";\n            texto.textContent = \"LED DESLIGADO\";\n            animacao = null;\n            return;\n        }\n\n        if (inicio === null) inicio = tempo;\n\n        const progresso = ((tempo - inicio) % velocidade) / velocidade;\n        const cores = [\n            [0, 204, 68],   // Verde\n            [0, 140, 255],  // Azul\n            [255, 34, 34],  // Vermelho\n            [0, 204, 68]    // Volta ao verde\n        ];\n\n        const posicao = progresso * 3;\n        const etapa = Math.floor(posicao);\n        const fracao = posicao - etapa;\n\n        // Suaviza a velocidade da transição\n        const suave = fracao * fracao * (3 - 2 * fracao);\n        const rgb = misturar(\n            cores[etapa],\n            cores[etapa + 1],\n            suave\n        );\n\n        const cor = corHex(rgb);\n\n        bolinha.style.backgroundColor = cor;\n        bolinha.style.boxShadow = \"0 0 18px \" + cor;\n        texto.textContent = \"LED LIGADO\";\n\n        animacao = requestAnimationFrame(atualizar);\n    }\n\n    scope.$watch('msg', function(msg) {\n        if (!msg || msg.payload === undefined) return;\n\n        const novoEstado =\n            msg.payload === true ||\n            msg.payload === 1 ||\n            msg.payload === \"true\";\n\n        if (novoEstado === ligado) return;\n\n        ligado = novoEstado;\n\n        if (ligado) {\n            inicio = null;\n            if (animacao === null) {\n                animacao = requestAnimationFrame(atualizar);\n            }\n        } else {\n            if (animacao !== null) {\n                cancelAnimationFrame(animacao);\n                animacao = null;\n            }\n\n            const bolinha = document.getElementById(\"led-indicador\");\n            const texto = document.getElementById(\"led-texto\");\n\n            if (bolinha) {\n                bolinha.style.backgroundColor = \"#777777\";\n                bolinha.style.boxShadow = \"none\";\n            }\n\n            if (texto) texto.textContent = \"LED DESLIGADO\";\n        }\n    });\n\n    scope.$on('$destroy', function() {\n        if (animacao !== null) {\n            cancelAnimationFrame(animacao);\n        }\n    });\n})(scope);\n</script>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1120,
+        "y": 760,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "158014cb42afab4b",
+        "type": "function",
+        "z": "e6637fa400edd658",
+        "g": "f50499ed5650db1c",
+        "name": "Preparar Indicador Fonte",
+        "func": "let data = msg.payload;\n\nif (typeof data === \"string\") {\n    try {\n        data = JSON.parse(data);\n    } catch (err) {\n        node.warn(\"Resposta inválida ao verificar a fonte: \" + err.message);\n        return null;\n    }\n}\n\nif (!data || typeof data !== \"object\") {\n    return null;\n}\n\nmsg.payload = {\n    source: data.source || flow.get(\"source\") || \"simulator\",\n    online: data.online === true\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1670,
+        "y": 520,
+        "wires": [
+            [
+                "ed31f6f4f5de9053"
+            ]
+        ]
+    },
+    {
+        "id": "5da34836a91691f0",
+        "type": "ui_template",
+        "z": "e6637fa400edd658",
+        "g": "f3bd74f11f6268cc",
+        "group": "ca48d813fc30e625",
+        "name": "Log",
+        "order": 1,
+        "width": 18,
+        "height": 9,
+        "format": "<style>\n    .terminal-log {\n        background: #080d12;\n        color: #d7e1e8;\n        border: 1px solid #293541;\n        border-radius: 12px;\n        overflow: hidden;\n        font-family: Consolas, \"Courier New\", monospace;\n        box-shadow: 0 8px 28px #0006;\n    }\n\n    .terminal-header {\n        display: flex;\n        align-items: center;\n        justify-content: space-between;\n        gap: 12px;\n        flex-wrap: wrap;\n        padding: 14px 18px;\n        background: #141c25;\n        border-bottom: 1px solid #293541;\n    }\n\n    .terminal-title {\n        display: flex;\n        align-items: center;\n        gap: 12px;\n        font-size: 14px;\n        font-weight: bold;\n        letter-spacing: 1px;\n    }\n\n    .terminal-dots {\n        display: flex;\n        gap: 6px;\n    }\n\n    .terminal-dot {\n        width: 10px;\n        height: 10px;\n        border-radius: 50%;\n    }\n\n    .dot-red {\n        background: #ff5f57;\n    }\n\n    .dot-yellow {\n        background: #febc2e;\n    }\n\n    .dot-green {\n        background: #28c840;\n    }\n\n    .terminal-counter {\n        color: #7f96a8;\n        font-size: 11px;\n        margin-top: 5px;\n    }\n\n    .terminal-clear {\n        background: #c62828;\n        color: #fff;\n        border: 1px solid #ef5350;\n        border-radius: 6px;\n        padding: 9px 13px;\n        cursor: pointer;\n        font-family: inherit;\n        font-size: 11px;\n        font-weight: bold;\n        letter-spacing: .5px;\n        transition: .2s;\n    }\n\n    .terminal-clear:hover {\n        background: #ef3030;\n        box-shadow: 0 0 14px #ef303055;\n    }\n\n    .terminal-screen {\n        height: 480px;\n        overflow: auto;\n        padding: 14px 16px;\n        background:\n            repeating-linear-gradient(0deg,\n                #ffffff03 0px,\n                #ffffff03 1px,\n                transparent 1px,\n                transparent 3px),\n            #080d12;\n    }\n\n    .terminal-line {\n        display: grid;\n        grid-template-columns: 145px 1fr;\n        gap: 12px;\n        padding: 8px 4px;\n        border-bottom: 1px solid #ffffff09;\n        font-size: 12px;\n        line-height: 1.6;\n        overflow-wrap: anywhere;\n    }\n\n    .terminal-time {\n        color: #71869a;\n    }\n\n    .terminal-message {\n        color: #d7e1e8;\n    }\n\n    .event-connect {\n        color: #35df8a;\n    }\n\n    .event-disconnect {\n        color: #ff626c;\n    }\n\n    .event-button {\n        color: #f6c85f;\n    }\n\n    .event-led-on {\n        color: #50c8ff;\n    }\n\n    .event-led-off {\n        color: #a6b4c2;\n    }\n\n    .terminal-prefix {\n        color: #647b8d;\n        margin-right: 7px;\n    }\n\n    .terminal-empty {\n        color: #536777;\n        padding: 30px 4px;\n        text-align: center;\n        font-size: 12px;\n    }\n\n    .terminal-footer {\n        display: flex;\n        justify-content: space-between;\n        gap: 8px;\n        flex-wrap: wrap;\n        padding: 9px 16px;\n        background: #111820;\n        border-top: 1px solid #293541;\n        color: #647b8d;\n        font-size: 10px;\n    }\n\n    .terminal-live {\n        color: #35df8a;\n    }\n\n    @media (max-width: 600px) {\n        .terminal-line {\n            grid-template-columns: 1fr;\n            gap: 2px;\n        }\n\n        .terminal-screen {\n            height: 400px;\n        }\n    }\n</style>\n\n<div class=\"terminal-log\">\n    <div class=\"terminal-header\">\n        <div>\n            <div class=\"terminal-title\">\n                <span class=\"terminal-dots\">\n                    <span class=\"terminal-dot dot-red\"></span>\n                <span class=\"terminal-dot dot-yellow\"></span>\n                <span class=\"terminal-dot dot-green\"></span>\n                </span>\n                SYSTEM EVENT LOG\n            </div>\n            <div class=\"terminal-counter\" id=\"log-contador\">\n                0 EVENTOS REGISTRADOS\n            </div>\n        </div>\n\n        <button type=\"button\" class=\"terminal-clear\"\n                id=\"log-limpar\">\n            ✕ LIMPAR LOG\n        </button>\n    </div>\n\n    <div class=\"terminal-screen\" id=\"log-tela\">\n        <div class=\"terminal-empty\">\n            Aguardando eventos do sistema...\n        </div>\n    </div>\n\n    <div class=\"terminal-footer\">\n        <span>RIC / ESP32 MONITOR</span>\n        <span class=\"terminal-live\">● MONITORAMENTO ATIVO</span>\n    </div>\n</div>\n\n<script>\n    (function(scope) {\n    let eventos = [];\n    let inicializado = false;\n\n    const tela = document.getElementById(\"log-tela\");\n    const contador = document.getElementById(\"log-contador\");\n    const botao = document.getElementById(\"log-limpar\");\n\n    function classeEvento(texto) {\n        texto = String(texto || \"\").toUpperCase();\n\n        if (texto.includes(\"DESCONECTADO\")) return \"event-disconnect\";\n        if (texto.includes(\"CONECTADO\")) return \"event-connect\";\n        if (texto.includes(\"BOTÃO\")) return \"event-button\";\n        if (texto.includes(\"LED ACESO\")) return \"event-led-on\";\n        if (texto.includes(\"LED APAGADO\")) return \"event-led-off\";\n\n        return \"\";\n    }\n\n    function renderizar() {\n        if (!tela || !contador) return;\n\n        contador.textContent =\n            eventos.length + \" EVENTOS REGISTRADOS\";\n\n        tela.replaceChildren();\n\n        if (eventos.length === 0) {\n            const vazio = document.createElement(\"div\");\n            vazio.className = \"terminal-empty\";\n            vazio.textContent = \"Nenhum evento. Sistema aguardando atividade...\";\n            tela.appendChild(vazio);\n            return;\n        }\n\n        eventos.forEach(function(evento) {\n            const linha = document.createElement(\"div\");\n            linha.className = \"terminal-line\";\n\n            const hora = document.createElement(\"span\");\n            hora.className = \"terminal-time\";\n            hora.textContent = \"[\" + (evento.hora || \"--:--:--\") + \"]\";\n\n            const mensagem = document.createElement(\"span\");\n            mensagem.className = \"terminal-message\";\n\n            const prefixo = document.createElement(\"span\");\n            prefixo.className = \"terminal-prefix\";\n            prefixo.textContent = \">\";\n\n            const texto = document.createElement(\"span\");\n            texto.className = classeEvento(evento.evento);\n            texto.textContent =\n                (evento.evento || \"EVENTO\") +\n                \"  |  \" +\n                (evento.dispositivo || \"DISPOSITIVO\");\n\n            mensagem.appendChild(prefixo);\n            mensagem.appendChild(texto);\n            linha.appendChild(hora);\n            linha.appendChild(mensagem);\n            tela.appendChild(linha);\n        });\n    }\n\n    if (botao) {\n        botao.addEventListener(\"click\", function() {\n            if (!confirm(\"Deseja apagar todo o histórico de logs?\")) {\n                return;\n            }\n\n            eventos = [];\n            renderizar();\n\n            scope.send({\n                topic: \"limpar_log\",\n                payload: { acao: \"limpar\" }\n            });\n        });\n    }\n\n    scope.$watch(\"msg\", function(msg) {\n        if (!msg) return;\n\n        if (msg.topic === \"log_limpo_confirmado\") {\n            eventos = [];\n            renderizar();\n            return;\n        }\n\n        if (!Array.isArray(msg.payload)) return;\n\n        eventos = msg.payload.slice(0, 200);\n        inicializado = true;\n        renderizar();\n\n        // Só rola para o final quando chegam novos eventos.\n        if (tela && inicializado) {\n            tela.scrollTop = 0;\n        }\n    });\n})(scope);\n</script>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 810,
+        "y": 440,
+        "wires": [
+            [
+                "d458c3d5d6d7b7f9"
+            ]
+        ]
+    },
+    {
+        "id": "bd45edc8a41e125e",
+        "type": "function",
+        "z": "e6637fa400edd658",
+        "g": "f3bd74f11f6268cc",
+        "name": "registrar evento",
+        "func": "const evento = msg.payload;\n\nif (!evento || !evento.evento) {\n    return null;\n}\n\nlet logs = flow.get(\"eventos_log\") || [];\n\nlogs.unshift({\n    hora: new Date().toLocaleString(\"pt-BR\"),\n    evento: evento.evento,\n    dispositivo: evento.dispositivo || \"-\"\n});\n\n// Mantém os 200 eventos mais recentes.\nlogs = logs.slice(0, 200);\n\nflow.set(\"eventos_log\", logs);\n\nmsg.payload = logs;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 440,
+        "wires": [
+            [
+                "5da34836a91691f0"
+            ]
+        ]
+    },
+    {
+        "id": "ea2841573f05a8b7",
+        "type": "function",
+        "z": "e6637fa400edd658",
+        "g": "f3bd74f11f6268cc",
+        "name": "detectar conexao",
+        "func": "const dados = msg.payload;\n\nif (!dados || !dados.source ||\n    typeof dados.online !== \"boolean\") {\n    return null;\n}\n\nconst fonte = dados.source;\nconst estadoAnterior = context.get(\"estado_\" + fonte) || \"desconhecido\";\n\nif (dados.online) {\n    const timer = context.get(\"timer_\" + fonte);\n\n    if (timer) {\n        clearTimeout(timer);\n        context.set(\"timer_\" + fonte, null);\n    }\n\n    if (estadoAnterior !== \"online\") {\n        context.set(\"estado_\" + fonte, \"online\");\n\n        msg.payload = {\n            evento: \"DISPOSITIVO CONECTADO\",\n            dispositivo: fonte === \"real\" ? \"ESP REAL\" : \"SIMULATOR\"\n        };\n\n        return msg;\n    }\n\n    return null;\n}\n\nif (estadoAnterior !== \"online\") {\n    return null;\n}\n\n// Aguarda 30 segundos antes de confirmar a desconexão.\nif (!context.get(\"timer_\" + fonte)) {\n    const timer = setTimeout(function() {\n        context.set(\"timer_\" + fonte, null);\n        context.set(\"estado_\" + fonte, \"offline\");\n\n        node.send({\n            payload: {\n                evento: \"DISPOSITIVO DESCONECTADO\",\n                dispositivo: fonte === \"real\" ? \"ESP REAL\" : \"SIMULATOR\"\n            }\n        });\n    }, 30000);\n\n    context.set(\"timer_\" + fonte, timer);\n}\n\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 520,
+        "wires": [
+            [
+                "bd45edc8a41e125e"
+            ]
+        ]
+    },
+    {
+        "id": "026ce7abf1e7a97c",
+        "type": "function",
+        "z": "e6637fa400edd658",
+        "g": "f3bd74f11f6268cc",
+        "name": "detectar botao",
+        "func": "\nconst deviceId = msg.device_id || \"desconhecido\";\nconst pressionado = msg.button_state === true;\n\nconst estadoAnterior =\n    context.get(\"botao_\" + deviceId);\n\ncontext.set(\"botao_\" + deviceId, pressionado);\n\n// Ignora a primeira leitura para não criar evento falso\nif (estadoAnterior === undefined) {\n    return null;\n}\n\n// Só registra quando o estado muda\nif (estadoAnterior === pressionado) {\n    return null;\n}\n\nmsg.payload = {\n    evento: pressionado\n        ? \"BOTÃO PRESSIONADO\"\n        : \"BOTÃO SOLTO\",\n    dispositivo: deviceId\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 480,
+        "wires": [
+            [
+                "bd45edc8a41e125e"
+            ]
+        ]
+    },
+    {
+        "id": "9f28124444c9b31c",
+        "type": "function",
+        "z": "e6637fa400edd658",
+        "g": "f3bd74f11f6268cc",
+        "name": "detectar led",
+        "func": "if (typeof msg.payload !== \"boolean\") {\n    return null;\n}\n\nconst estado = msg.payload;\nconst anterior = context.get(\"estado_led\");\n\ncontext.set(\"estado_led\", estado);\n\n// Primeira leitura: inicializa sem gerar um evento falso.\nif (typeof anterior !== \"boolean\") {\n    return null;\n}\n\nif (estado === anterior) {\n    return null;\n}\n\nmsg.payload = {\n    evento: estado ? \"LED ACESO\" : \"LED APAGADO\",\n    dispositivo: flow.get(\"source\") === \"real\"\n        ? \"ESP REAL\"\n        : \"SIMULATOR\"\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 440,
+        "wires": [
+            [
+                "bd45edc8a41e125e"
+            ]
+        ]
+    },
+    {
+        "id": "d458c3d5d6d7b7f9",
+        "type": "function",
+        "z": "e6637fa400edd658",
+        "g": "f3bd74f11f6268cc",
+        "name": "limpar LOG",
+        "func": "\nif (msg.topic !== \"limpar_log\") {\n    return null;\n}\n\nflow.set(\"eventos_log\", []);\n\nmsg.topic = \"log_limpo_confirmado\";\nmsg.payload = [];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 810,
+        "y": 480,
+        "wires": [
+            [
+                "5da34836a91691f0"
+            ]
+        ]
+    },
+    {
+        "id": "1427fe501e3e3498",
+        "type": "link in",
+        "z": "e6637fa400edd658",
+        "g": "f3bd74f11f6268cc",
+        "name": "link in 1",
+        "links": [
+            "ed31f6f4f5de9053"
+        ],
+        "x": 235,
+        "y": 520,
+        "wires": [
+            [
+                "ea2841573f05a8b7"
+            ]
+        ]
+    },
+    {
+        "id": "fab64c8d84c50728",
+        "type": "link in",
+        "z": "e6637fa400edd658",
+        "g": "f3bd74f11f6268cc",
+        "name": "link in 2",
+        "links": [
+            "06b1bebf82b11575"
+        ],
+        "x": 235,
+        "y": 480,
+        "wires": [
+            [
+                "026ce7abf1e7a97c"
+            ]
+        ]
+    },
+    {
+        "id": "938819dbe1dbca5c",
+        "type": "link in",
+        "z": "e6637fa400edd658",
+        "g": "f3bd74f11f6268cc",
+        "name": "link in 3",
+        "links": [
+            "43c3ef4c02519d08"
+        ],
+        "x": 235,
+        "y": 440,
+        "wires": [
+            [
+                "9f28124444c9b31c"
+            ]
+        ]
+    },
+    {
+        "id": "ed31f6f4f5de9053",
+        "type": "link out",
+        "z": "e6637fa400edd658",
+        "g": "f50499ed5650db1c",
+        "name": "link out 1",
+        "mode": "link",
+        "links": [
+            "1427fe501e3e3498",
+            "20f4196251bfb6db",
+            "7defd8770ebf913c",
+            "c1b13a52922a8427"
+        ],
+        "x": 1845,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "43c3ef4c02519d08",
+        "type": "link out",
+        "z": "e6637fa400edd658",
+        "g": "b42489951554217d",
+        "name": "link out 2",
+        "mode": "link",
+        "links": [
+            "938819dbe1dbca5c"
+        ],
+        "x": 1055,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "cf4b524d4be2ba0d",
+        "type": "ui_template",
+        "z": "e6637fa400edd658",
+        "g": "26937763ed8964f4",
+        "group": "ca48d813fc30e625",
+        "name": "Indicador de conexao fisica",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "format": "<style>\n    #indicador-fonte-fisica {\n        position: fixed;\n        top: 8px;\n        right: 20px;\n        z-index: 999999;\n        display: flex;\n        align-items: center;\n        gap: 14px;\n        padding: 8px 12px;\n        border-radius: 8px;\n        background: #20252b;\n        color: #fff;\n        font: 12px Arial, sans-serif;\n        box-shadow: 0 2px 8px #0005;\n    }\n\n    #seletor-fonte-cabecalho {\n        background: #333;\n        color: white;\n        border: 1px solid #666;\n        border-radius: 5px;\n        padding: 6px;\n        max-width: 145px;\n    }\n\n    #indicador-fonte-fisica .led {\n        width: 10px;\n        height: 10px;\n        border-radius: 50%;\n        flex-shrink: 0;\n        background: #777;\n    }\n\n    #indicador-fonte-fisica .online .led {\n        background: #20e878;\n        animation: piscar-lento 2.4s ease-in-out infinite;\n    }\n\n    #indicador-fonte-fisica .status {\n        font-size: 11px;\n        color: #ff5252;\n    }\n\n    #indicador-fonte-fisica .online .status {\n        color: #20e878;\n    }\n\n    #indicador-fonte-fisica .bloco-status {\n        display: flex;\n        align-items: center;\n        gap: 6px;\n    }\n\n    #indicador-fonte-fisica .grupo-status {\n    display: flex;\n    flex-direction: row;\n    align-items: center;\n    gap: 16px;\n    }\n    \n    #indicador-fonte-fisica .bloco-status {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    }\n\n    @keyframes piscar-lento {\n\n        0%,\n        100% {\n            opacity: 1;\n            box-shadow: 0 0 8px #20e878;\n        }\n\n        50% {\n            opacity: .35;\n            box-shadow: none;\n        }\n    }\n</style>\n\n<div id=\"indicador-fonte-fisica\">\n    <select id=\"seletor-fonte-cabecalho\"\n            aria-label=\"Selecionar fonte de dados\">\n        <option value=\"simulator\">SIMULATOR</option>\n        <option value=\"real\">ESP REAL</option>\n    </select>\n\n    <div class=\"grupo-status\">\n        <div id=\"status-fonte\" class=\"bloco-status\">\n            <span class=\"led\"></span>\n            <div>\n                <div id=\"indicador-nome-fonte\">SIMULATOR</div>\n                <div id=\"indicador-status\" class=\"status\">OFFLINE</div>\n            </div>\n        </div>\n\n        <div id=\"status-backend\" class=\"bloco-status\">\n            <span class=\"led\"></span>\n            <div>\n                <div>BACKEND</div>\n                <div id=\"indicador-backend-status\" class=\"status\">OFFLINE</div>\n            </div>\n        </div>\n    </div>\n</div>\n\n<script>\n    (function(scope) {\n    let fonteAtual = \"simulator\";\n    let fonteInicializada = false;\n    let backendOnline = false;\n\n    const seletor = document.getElementById(\n        \"seletor-fonte-cabecalho\"\n    );\n    const nome = document.getElementById(\n        \"indicador-nome-fonte\"\n    );\n    const status = document.getElementById(\n        \"indicador-status\"\n    );\n    const statusFonte = document.getElementById(\n        \"status-fonte\"\n    );\n    const statusBackend = document.getElementById(\n        \"status-backend\"\n    );\n    const textoBackend = document.getElementById(\n        \"indicador-backend-status\"\n    );\n\n    function atualizarFonte(online) {\n        nome.textContent =\n            fonteAtual === \"real\" ? \"ESP REAL\" : \"SIMULATOR\";\n\n        status.textContent = online ? \"ONLINE\" : \"OFFLINE\";\n        statusFonte.classList.toggle(\"online\", online);\n    }\n\n    function atualizarBackend(online) {\n    backendOnline = online;\n    textoBackend.textContent = online ? \"ONLINE\" : \"OFFLINE\";\n    statusBackend.classList.toggle(\"online\", online);\n    }\n\n    if (seletor) {\n        seletor.addEventListener(\"change\", function() {\n            fonteAtual = seletor.value;\n            fonteInicializada = true;\n\n            nome.textContent =\n                fonteAtual === \"real\" ? \"ESP REAL\" : \"SIMULATOR\";\n\n            scope.send({\n                payload: fonteAtual,\n                topic: \"selecionar_fonte\"\n            });\n        });\n    }\n\n    scope.$watch(\"msg\", function(msg) {\n        if (!msg) return;\n\n        const dados = msg.payload;\n\n        // Atualização independente do status do backend\n        if (dados && dados.topic === \"status_backend\") {\n            atualizarBackend(dados.backend_online === true);\n            return;\n        }\n\n        // Atualização da fonte selecionada\n        if (!dados || typeof dados !== \"object\") return;\n\n        if (!fonteInicializada && dados.source) {\n            fonteAtual = dados.source;\n            fonteInicializada = true;\n\n            if (seletor) {\n                seletor.value = fonteAtual;\n            }\n        }\n\n        if (dados.source) {\n            atualizarFonte(dados.online === true);\n        }\n    });\n})(scope);\n</script>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 500,
+        "y": 620,
+        "wires": [
+            [
+                "9e09a132c36ddca2"
+            ]
+        ]
+    },
+    {
+        "id": "9e09a132c36ddca2",
+        "type": "function",
+        "z": "e6637fa400edd658",
+        "g": "26937763ed8964f4",
+        "name": "define mode",
+        "func": "const sources = {\n    simulator: {\n        source: \"simulator\",\n        device_id: \"esp32-simulator-001\"\n    },\n    real: {\n        source: \"real\",\n        device_id: \"esp32-001\"\n    }\n};\n\nconst selected = sources[msg.payload];\n\nif (!selected) {\n    node.error(\"Fonte de dados inválida\", msg);\n    return null;\n}\n\n// Guardar a seleção para os demais nós deste flow.\nflow.set(\"source\", selected.source);\nflow.set(\"device_id\", selected.device_id);\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\"\n};\n\nmsg.payload = {\n    source: selected.source\n};\n\nmsg.source = selected.source;\nmsg.device_id = selected.device_id;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 750,
+        "y": 680,
+        "wires": [
+            [
+                "9977fcd4636dd917"
+            ]
+        ]
+    },
+    {
+        "id": "9977fcd4636dd917",
+        "type": "http request",
+        "z": "e6637fa400edd658",
+        "g": "26937763ed8964f4",
+        "name": "Alterar fonte na API FastAPI",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:8000/api/source",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 760,
+        "y": 640,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d86f53516e0146af",
+        "type": "ui_template",
+        "z": "e6637fa400edd658",
+        "g": "26937763ed8964f4",
+        "group": "1ea0f3e13ccc4f3a",
+        "name": "Indicador de conexao fisica",
+        "order": 2,
+        "width": 1,
+        "height": 1,
+        "format": "<style>\n    #indicador-fonte-fisica {\n        position: fixed;\n        top: 8px;\n        right: 20px;\n        z-index: 999999;\n        display: flex;\n        align-items: center;\n        gap: 14px;\n        padding: 8px 12px;\n        border-radius: 8px;\n        background: #20252b;\n        color: #fff;\n        font: 12px Arial, sans-serif;\n        box-shadow: 0 2px 8px #0005;\n    }\n\n    #seletor-fonte-cabecalho {\n        background: #333;\n        color: white;\n        border: 1px solid #666;\n        border-radius: 5px;\n        padding: 6px;\n        max-width: 145px;\n    }\n\n    #indicador-fonte-fisica .led {\n        width: 10px;\n        height: 10px;\n        border-radius: 50%;\n        flex-shrink: 0;\n        background: #777;\n    }\n\n    #indicador-fonte-fisica .online .led {\n        background: #20e878;\n        animation: piscar-lento 2.4s ease-in-out infinite;\n    }\n\n    #indicador-fonte-fisica .status {\n        font-size: 11px;\n        color: #ff5252;\n    }\n\n    #indicador-fonte-fisica .online .status {\n        color: #20e878;\n    }\n\n    #indicador-fonte-fisica .bloco-status {\n        display: flex;\n        align-items: center;\n        gap: 6px;\n    }\n\n    #indicador-fonte-fisica .grupo-status {\n    display: flex;\n    flex-direction: row;\n    align-items: center;\n    gap: 16px;\n    }\n    \n    #indicador-fonte-fisica .bloco-status {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    }\n\n    @keyframes piscar-lento {\n\n        0%,\n        100% {\n            opacity: 1;\n            box-shadow: 0 0 8px #20e878;\n        }\n\n        50% {\n            opacity: .35;\n            box-shadow: none;\n        }\n    }\n</style>\n\n<div id=\"indicador-fonte-fisica\">\n    <select id=\"seletor-fonte-cabecalho\"\n            aria-label=\"Selecionar fonte de dados\">\n        <option value=\"simulator\">SIMULATOR</option>\n        <option value=\"real\">ESP REAL</option>\n    </select>\n\n    <div class=\"grupo-status\">\n        <div id=\"status-fonte\" class=\"bloco-status\">\n            <span class=\"led\"></span>\n            <div>\n                <div id=\"indicador-nome-fonte\">SIMULATOR</div>\n                <div id=\"indicador-status\" class=\"status\">OFFLINE</div>\n            </div>\n        </div>\n\n        <div id=\"status-backend\" class=\"bloco-status\">\n            <span class=\"led\"></span>\n            <div>\n                <div>BACKEND</div>\n                <div id=\"indicador-backend-status\" class=\"status\">OFFLINE</div>\n            </div>\n        </div>\n    </div>\n</div>\n\n<script>\n    (function(scope) {\n    let fonteAtual = \"simulator\";\n    let fonteInicializada = false;\n    let backendOnline = false;\n\n    const seletor = document.getElementById(\n        \"seletor-fonte-cabecalho\"\n    );\n    const nome = document.getElementById(\n        \"indicador-nome-fonte\"\n    );\n    const status = document.getElementById(\n        \"indicador-status\"\n    );\n    const statusFonte = document.getElementById(\n        \"status-fonte\"\n    );\n    const statusBackend = document.getElementById(\n        \"status-backend\"\n    );\n    const textoBackend = document.getElementById(\n        \"indicador-backend-status\"\n    );\n\n    function atualizarFonte(online) {\n        nome.textContent =\n            fonteAtual === \"real\" ? \"ESP REAL\" : \"SIMULATOR\";\n\n        status.textContent = online ? \"ONLINE\" : \"OFFLINE\";\n        statusFonte.classList.toggle(\"online\", online);\n    }\n    function atualizarBackend(online) {\n    backendOnline = online;\n    textoBackend.textContent = online ? \"ONLINE\" : \"OFFLINE\";\n    statusBackend.classList.toggle(\"online\", online);\n    }\n    if (seletor) {\n        seletor.addEventListener(\"change\", function() {\n            fonteAtual = seletor.value;\n            fonteInicializada = true;\n\n            nome.textContent =\n                fonteAtual === \"real\" ? \"ESP REAL\" : \"SIMULATOR\";\n\n            scope.send({\n                payload: fonteAtual,\n                topic: \"selecionar_fonte\"\n            });\n        });\n    }\n\n    scope.$watch(\"msg\", function(msg) {\n        if (!msg) return;\n\n        const dados = msg.payload;\n\n        // Atualização independente do status do backend\n        if (dados && dados.topic === \"status_backend\") {\n            atualizarBackend(dados.backend_online === true);\n            return;\n        }\n\n        // Atualização da fonte selecionada\n        if (!dados || typeof dados !== \"object\") return;\n\n        if (!fonteInicializada && dados.source) {\n            fonteAtual = dados.source;\n            fonteInicializada = true;\n\n            if (seletor) {\n                seletor.value = fonteAtual;\n            }\n        }\n\n        if (dados.source) {\n            atualizarFonte(dados.online === true);\n        }\n    });\n})(scope);\n</script>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 500,
+        "y": 660,
+        "wires": [
+            [
+                "9e09a132c36ddca2"
+            ]
+        ]
+    },
+    {
+        "id": "20f4196251bfb6db",
+        "type": "link in",
+        "z": "e6637fa400edd658",
+        "g": "26937763ed8964f4",
+        "name": "link in 4",
+        "links": [
+            "ed31f6f4f5de9053"
+        ],
+        "x": 315,
+        "y": 620,
+        "wires": [
+            [
+                "cf4b524d4be2ba0d"
+            ]
+        ]
+    },
+    {
+        "id": "7defd8770ebf913c",
+        "type": "link in",
+        "z": "e6637fa400edd658",
+        "g": "26937763ed8964f4",
+        "name": "link in 5",
+        "links": [
+            "ed31f6f4f5de9053"
+        ],
+        "x": 315,
+        "y": 660,
+        "wires": [
+            [
+                "d86f53516e0146af"
+            ]
+        ]
+    },
+    {
+        "id": "f3d0440559177f50",
+        "type": "link out",
+        "z": "e6637fa400edd658",
+        "g": "26937763ed8964f4",
+        "name": "link out 3",
+        "mode": "link",
+        "links": [
+            "d94a224df2df8b1d",
+            "e5f1c9a236250e11",
+            "976a3225a4a5f302"
+        ],
+        "x": 865,
+        "y": 760,
+        "wires": []
+    },
+    {
+        "id": "d94a224df2df8b1d",
+        "type": "link in",
+        "z": "e6637fa400edd658",
+        "g": "26937763ed8964f4",
+        "name": "link in 6",
+        "links": [
+            "f3d0440559177f50"
+        ],
+        "x": 235,
+        "y": 620,
+        "wires": [
+            [
+                "cf4b524d4be2ba0d"
+            ]
+        ]
+    },
+    {
+        "id": "e5f1c9a236250e11",
+        "type": "link in",
+        "z": "e6637fa400edd658",
+        "g": "26937763ed8964f4",
+        "name": "link in 7",
+        "links": [
+            "f3d0440559177f50"
+        ],
+        "x": 235,
+        "y": 660,
+        "wires": [
+            [
+                "d86f53516e0146af"
+            ]
+        ]
+    },
+    {
+        "id": "b8352af0e70d3f0e",
+        "type": "postgresql",
+        "z": "e6637fa400edd658",
+        "g": "9d77b1f03c290b2b",
+        "name": "",
+        "query": "SELECT * FROM ;",
+        "postgreSQLConfig": "839914c0dac64495",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 1570,
+        "y": 340,
+        "wires": [
+            [
+                "a29a2d587cb5f367"
+            ]
+        ]
+    },
+    {
+        "id": "f025e687dec3857a",
+        "type": "function",
+        "z": "e6637fa400edd658",
+        "g": "9d77b1f03c290b2b",
+        "name": "consultar historico SQL",
+        "func": "scope.filteredRows = function () {\n    const search = (scope.searchText || \"\").toLowerCase();\n\n    return scope.rows.filter(function (r) {\n        if (scope.deviceFilter &&\n            r.device_id !== scope.deviceFilter) return false;\n\n        if (scope.typeFilter &&\n            r.record_type !== scope.typeFilter) return false;\n\n        if (scope.buttonFilter !== \"\") {\n            if (r.button_state == null ||\n                String(r.button_state) !== scope.buttonFilter) {\n                return false;\n            }\n        }\n\n        if (scope.ledFilter !== \"\") {\n            const ledState = r.record_type === \"LED\"\n                ? String(r.value).toUpperCase() === \"ON\"\n                : r.led_state === true;\n\n            const ledKnown = r.record_type === \"LED\"\n                ? [\"ON\", \"OFF\"].includes(String(r.value).toUpperCase())\n                : r.led_state === true || r.led_state === false;\n\n            if (!ledKnown || String(ledState) !== scope.ledFilter) {\n                return false;\n            }\n        }\n\n        const text = [\n            r.device_id, r.record_type, r.detail,\n            r.value, r.updated_by\n        ].join(\" \").toLowerCase();\n\n        return text.includes(search);\n    });\n};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1350,
+        "y": 340,
+        "wires": [
+            [
+                "b8352af0e70d3f0e"
+            ]
+        ]
+    },
+    {
+        "id": "951fc7fea3e14e41",
+        "type": "inject",
+        "z": "e6637fa400edd658",
+        "g": "9d77b1f03c290b2b",
+        "name": "Clock 10s",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "10",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 1110,
+        "y": 340,
+        "wires": [
+            [
+                "f025e687dec3857a"
+            ]
+        ]
+    },
+    {
+        "id": "a29a2d587cb5f367",
+        "type": "ui_template",
+        "z": "e6637fa400edd658",
+        "g": "9d77b1f03c290b2b",
+        "group": "1ea0f3e13ccc4f3a",
+        "name": "",
+        "order": 1,
+        "width": 20,
+        "height": 23,
+        "format": "<div class=\"sql-explorer\">\n    <h2>SQL EXPLORER</h2>\n    <p>Histórico do banco de dados PostgreSQL</p>\n\n    <div class=\"sql-controls\">\n        <label>\n            Pesquisar\n            <input type=\"text\"\n                   ng-model=\"searchText\"\n                   placeholder=\"Dispositivo, sensor, valor...\">\n        </label>\n\n        <label>\n            Dispositivo\n            <select ng-model=\"deviceFilter\">\n                <option value=\"\">Todos</option>\n                <option ng-repeat=\"d in devices\" value=\"{{d}}\">\n                    {{d}}\n                </option>\n            </select>\n        </label>\n\n        <label>\n            Tipo de registro\n            <select ng-model=\"typeFilter\">\n                <option value=\"\">Todos</option>\n                <option value=\"SENSOR\">Sensores</option>\n                <option value=\"LED\">LED</option>\n            </select>\n        </label>\n\n        <label>\n            Estado do botão\n            <select ng-model=\"buttonFilter\">\n                <option value=\"\">Todos</option>\n                <option value=\"true\">Pressionado</option>\n                <option value=\"false\">Solto</option>\n            </select>\n        </label>\n\n        <label>\n            Estado do LED\n            <select ng-model=\"ledFilter\">\n                <option value=\"\">Todos</option>\n                <option value=\"true\">Ligado</option>\n                <option value=\"false\">Desligado</option>\n            </select>\n        </label>\n\n        <button ng-click=\"resetFilters()\">Limpar filtros</button>\n        <button ng-click=\"exportCsv()\">Exportar CSV</button>\n    </div>\n\n    <div class=\"sql-info\">\n        <span>Registros carregados: {{rows.length}}</span>\n        <span>Registros filtrados: {{filteredRows().length}}</span>\n        <span ng-if=\"lastUpdate\">\n            Atualizado: {{lastUpdate | date:'dd/MM/yyyy HH:mm:ss'}}\n        </span>\n    </div>\n\n    <div class=\"sql-table-wrap\">\n        <table class=\"sql-table\">\n            <thead>\n                <tr>\n                    <th>Data/hora</th>\n                    <th>Tipo</th>\n                    <th>Dispositivo</th>\n                    <th>Sensor/atuador</th>\n                    <th>Valor</th>\n                    <th>Botão</th>\n                    <th>LED</th>\n                    <th>Comandado por</th>\n                </tr>\n            </thead>\n\n            <tbody>\n                <tr ng-repeat=\"r in filteredRows() | limitTo:pageSize:(page-1)*pageSize\">\n                    <td>{{r.timestamp | date:'dd/MM/yyyy HH:mm:ss'}}</td>\n                    <td>{{r.record_type}}</td>\n                    <td>{{r.device_id}}</td>\n                    <td>{{r.detail}}</td>\n                    <td>{{r.value}}</td>\n                    <td>\n                        <span ng-if=\"r.button_state === true\">Pressionado</span>\n                        <span ng-if=\"r.button_state === false\">Solto</span>\n                        <span ng-if=\"r.button_state == null\">—</span>\n                    </td>\n                    <td>\n                        <span ng-if=\"r.led_state === true\">Ligado</span>\n                        <span ng-if=\"r.led_state === false\">Desligado</span>\n                        <span ng-if=\"r.led_state == null\">—</span>\n                    </td>\n                    <td>{{r.updated_by || '—'}}</td>\n                </tr>\n\n                <tr ng-if=\"filteredRows().length === 0\">\n                    <td colspan=\"8\">Nenhum registro encontrado.</td>\n                </tr>\n            </tbody>\n        </table>\n    </div>\n\n    <div class=\"sql-pagination\">\n        <button ng-click=\"page = page - 1\"\n                ng-disabled=\"page <= 1\">Anterior</button>\n\n        <span>Página {{page}} de {{totalPages()}}</span>\n\n        <button ng-click=\"page = page + 1\"\n                ng-disabled=\"page >= totalPages()\">Próxima</button>\n    </div>\n</div>\n\n<style>\n    .sql-explorer {\n        --sql-primary: #52b788;\n        --sql-accent: #40916c;\n        --sql-bg: #111916;\n        --sql-panel: #19231e;\n        --sql-border: #2c3b32;\n        --sql-text: #e2ebe5;\n        --sql-muted: #94a69a;\n\n        box-sizing: border-box;\n        width: 100%;\n        padding: 24px;\n        color: var(--sql-text);\n        font-family: Inter, \"Segoe UI\", Roboto, Arial, sans-serif;\n        background: var(--sql-bg);\n        border: 1px solid var(--sql-border);\n        border-radius: 16px;\n        box-shadow: 0 10px 35px rgba(0, 0, 0, .20);\n    }\n\n    .sql-explorer h2 {\n        position: relative;\n        margin: 0 0 8px;\n        padding-left: 16px;\n        color: #d8f3e3;\n        font-size: 25px;\n        font-weight: 750;\n        letter-spacing: -.6px;\n    }\n\n    .sql-explorer h2::before {\n        content: \"\";\n        position: absolute;\n        left: 0;\n        top: 2px;\n        bottom: 2px;\n        width: 5px;\n        border-radius: 5px;\n        background: var(--sql-primary);\n    }\n\n    .sql-explorer>p {\n        margin: 0 0 24px;\n        padding-left: 16px;\n        color: var(--sql-muted);\n        font-size: 13px;\n    }\n\n    /* Filtros */\n\n    .sql-controls {\n        display: grid;\n        grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));\n        gap: 16px;\n        align-items: end;\n        margin: 0 0 20px;\n        padding: 20px;\n        background: var(--sql-panel);\n        border: 1px solid var(--sql-border);\n        border-radius: 12px;\n    }\n\n    .sql-controls label {\n        display: flex;\n        flex-direction: column;\n        gap: 8px;\n        min-width: 0;\n        color: #b5c8bb;\n        font-size: 11px;\n        font-weight: 750;\n        letter-spacing: .6px;\n        text-transform: uppercase;\n    }\n\n    .sql-controls input,\n    .sql-controls select {\n        box-sizing: border-box;\n        width: 100%;\n        min-width: 0;\n        height: 42px;\n        padding: 0 12px;\n        color: #e5eee8;\n        background: #111a15;\n        border: 1px solid #35483b;\n        border-radius: 8px;\n        outline: none;\n        font-family: inherit;\n        font-size: 13px;\n        text-transform: none;\n        transition: border-color .2s, box-shadow .2s;\n    }\n\n    .sql-controls input::placeholder {\n        color: #788b7d;\n    }\n\n    .sql-controls input:hover,\n    .sql-controls select:hover {\n        border-color: #58836a;\n    }\n\n    .sql-controls input:focus,\n    .sql-controls select:focus {\n        border-color: #52b788;\n        box-shadow: 0 0 0 3px rgba(82, 183, 136, .14);\n    }\n\n    /* Botões */\n\n    .sql-explorer button {\n        min-height: 40px;\n        padding: 0 15px;\n        color: #d8f3e3;\n        background: #263b2e;\n        border: 1px solid #3d5c47;\n        border-radius: 8px;\n        font-family: inherit;\n        font-size: 12px;\n        font-weight: 700;\n        cursor: pointer;\n        transition: .2s ease;\n    }\n\n    .sql-explorer button:hover:not(:disabled) {\n        color: #ffffff;\n        background: #315740;\n        border-color: #52b788;\n        transform: translateY(-1px);\n    }\n\n    .sql-explorer button:disabled {\n        opacity: .35;\n        cursor: not-allowed;\n    }\n\n    /* Indicadores */\n\n    .sql-info {\n        display: flex;\n        flex-wrap: wrap;\n        justify-content: space-between;\n        align-items: center;\n        gap: 10px;\n        margin: 0 0 14px;\n        padding: 14px 18px;\n        color: #a7b9ad;\n        background: #1c2b22;\n        border: 1px solid #304739;\n        border-radius: 10px;\n        font-size: 12px;\n    }\n\n    .sql-info span:first-child {\n        color: #8ce0b0;\n        font-weight: 750;\n    }\n\n    /* Tabela */\n\n    .sql-table-wrap {\n        width: 100%;\n        max-height: 650px;\n        overflow: auto;\n        background: #151e19;\n        border: 1px solid #2c3c32;\n        border-radius: 12px;\n        box-shadow: 0 4px 20px rgba(0, 0, 0, .16);\n    }\n\n    .sql-table {\n        width: 100%;\n        min-width: 940px;\n        border-collapse: separate;\n        border-spacing: 0;\n        color: #d8e3db;\n        background: #151e19;\n        font-family: inherit;\n        font-size: 12px;\n    }\n\n    .sql-table th {\n        position: sticky;\n        top: 0;\n        z-index: 2;\n        padding: 16px 15px;\n        color: #e6f5eb;\n        background: #234632;\n        border: none;\n        border-bottom: 2px solid #52b788;\n        text-align: left;\n        white-space: nowrap;\n        font-size: 10px;\n        font-weight: 750;\n        letter-spacing: .8px;\n        text-transform: uppercase;\n    }\n\n    .sql-table th:first-child,\n    .sql-table td:first-child {\n        padding-left: 20px;\n    }\n\n    .sql-table td {\n        padding: 14px 15px;\n        border: none;\n        border-bottom: 1px solid #27352c;\n        text-align: left;\n        vertical-align: middle;\n        white-space: nowrap;\n        font-size: 12px;\n        line-height: 1.5;\n    }\n\n    .sql-table tbody tr {\n        background: #151e19;\n        transition: background-color .15s ease;\n    }\n\n    .sql-table tbody tr:nth-child(even) {\n        background: #1a251e;\n    }\n\n    .sql-table tbody tr:hover {\n        background: #263b2d;\n    }\n\n    .sql-table tbody tr:last-child td {\n        border-bottom: none;\n    }\n\n    .sql-table td:first-child {\n        color: #9caf9f;\n        font-variant-numeric: tabular-nums;\n        font-size: 11px;\n    }\n\n    .sql-table td:nth-child(2) {\n        color: #8ce0b0;\n        font-size: 10px;\n        font-weight: 800;\n        letter-spacing: .5px;\n    }\n\n    .sql-table td:nth-child(3) {\n        color: #a8d5b8;\n        font-family: Consolas, \"Courier New\", monospace;\n        font-size: 11px;\n    }\n\n    .sql-table td:nth-child(5) {\n        color: #9be5b7;\n        font-family: Consolas, \"Courier New\", monospace;\n        font-size: 12px;\n        font-weight: 750;\n        font-variant-numeric: tabular-nums;\n    }\n\n    .sql-table td:nth-child(6),\n    .sql-table td:nth-child(7) {\n        color: #d6e5da;\n        font-weight: 650;\n    }\n\n    .sql-table td:nth-child(8) {\n        color: #9caf9f;\n        font-size: 11px;\n    }\n\n    .sql-table td[colspan] {\n        height: 100px;\n        color: #9caf9f;\n        text-align: center;\n        font-size: 13px;\n    }\n\n    /* Paginação */\n\n    .sql-pagination {\n        display: flex;\n        flex-wrap: wrap;\n        justify-content: center;\n        align-items: center;\n        gap: 18px;\n        margin: 18px 0 0;\n        padding: 15px;\n        background: var(--sql-panel);\n        border: 1px solid var(--sql-border);\n        border-radius: 10px;\n    }\n\n    .sql-pagination span {\n        color: #c0d1c5;\n        font-size: 12px;\n        font-weight: 700;\n        font-variant-numeric: tabular-nums;\n    }\n\n    /* Barra de rolagem */\n\n    .sql-table-wrap::-webkit-scrollbar {\n        width: 9px;\n        height: 9px;\n    }\n\n    .sql-table-wrap::-webkit-scrollbar-track {\n        background: #151e19;\n    }\n\n    .sql-table-wrap::-webkit-scrollbar-thumb {\n        background: #405b48;\n        border: 2px solid #151e19;\n        border-radius: 8px;\n    }\n\n    .sql-table-wrap::-webkit-scrollbar-thumb:hover {\n        background: #62856c;\n    }\n\n    /* Telas menores */\n\n    @media (max-width: 700px) {\n        .sql-explorer {\n            padding: 14px;\n            border-radius: 10px;\n        }\n\n        .sql-explorer h2 {\n            font-size: 21px;\n        }\n\n        .sql-controls {\n            grid-template-columns: 1fr;\n            gap: 13px;\n            padding: 14px;\n        }\n\n        .sql-controls button {\n            width: 100%;\n        }\n\n        .sql-info {\n            align-items: flex-start;\n            flex-direction: column;\n            padding: 12px;\n        }\n\n        .sql-table th,\n        .sql-table td {\n            padding: 12px;\n        }\n    }\n</style>\n\n<script>\n    (function(scope) {\n    scope.rows = [];\n    scope.devices = [];\n    scope.searchText = \"\";\n    scope.deviceFilter = \"\";\n    scope.typeFilter = \"\";\n    scope.buttonFilter = \"\";\n    scope.ledFilter = \"\";\n    scope.page = 1;\n    scope.pageSize = 25;\n    scope.lastUpdate = null;\n\n    scope.$watch(\"msg\", function(msg) {\n        if (!msg || !Array.isArray(msg.payload)) return;\n\n        scope.rows = msg.payload;\n        scope.devices = [...new Set(\n            scope.rows.map(r => r.device_id).filter(Boolean)\n        )].sort();\n\n        scope.lastUpdate = new Date();\n        scope.page = 1;\n    });\n\n    scope.filteredRows = function() {\n    const search = (scope.searchText || \"\").toLowerCase();\n    \n    return scope.rows.filter(function(r) {\n    if (scope.deviceFilter &&\n    r.device_id !== scope.deviceFilter) return false;\n    \n    if (scope.typeFilter &&\n    r.record_type !== scope.typeFilter) return false;\n    \n    if (scope.buttonFilter !== \"\") {\n    if (r.button_state == null ||\n    String(r.button_state) !== scope.buttonFilter) {\n    return false;\n    }\n    }\n    \n    // O filtro de LED só exclui registros de LED\n    // quando o registro é do tipo LED.\n    if (scope.ledFilter !== \"\") {\n    const isLedRecord = r.record_type === \"LED\";\n    \n    if (isLedRecord) {\n    const estado = String(r.value).toUpperCase();\n    if (estado !== (scope.ledFilter === \"true\" ? \"ON\" : \"OFF\")) {\n    return false;\n    }\n    }\n    }\n    \n    const text = [\n    r.device_id,\n    r.record_type,\n    r.detail,\n    r.value,\n    r.updated_by\n    ].join(\" \").toLowerCase();\n    \n    return text.includes(search);\n    });\n    };\n    scope.totalPages = function() {\n        return Math.max(1, Math.ceil(\n            scope.filteredRows().length / scope.pageSize\n        ));\n    };\n\n    scope.resetFilters = function() {\n        scope.searchText = \"\";\n        scope.deviceFilter = \"\";\n        scope.typeFilter = \"\";\n        scope.buttonFilter = \"\";\n        scope.ledFilter = \"\";\n        scope.page = 1;\n    };\n\n    scope.exportCsv = function() {\n        const columns = [\n            \"timestamp\", \"record_type\", \"device_id\", \"detail\",\n            \"value\", \"button_state\", \"led_state\", \"updated_by\"\n        ];\n\n        const escapeCsv = function(value) {\n            if (value == null) value = \"\";\n            return '\"' + String(value).replace(/\"/g, '\"\"') + '\"';\n        };\n\n        const lines = [columns.join(\",\")];\n\n        scope.filteredRows().forEach(function(row) {\n            lines.push(columns.map(function(key) {\n                return escapeCsv(row[key]);\n            }).join(\",\"));\n        });\n\n        const blob = new Blob(\n            [\"\\uFEFF\" + lines.join(\"\\r\\n\")],\n            { type: \"text/csv;charset=utf-8;\" }\n        );\n\n        const url = URL.createObjectURL(blob);\n        const link = document.createElement(\"a\");\n        link.href = url;\n        link.download = \"sql-explorer.csv\";\n        link.click();\n        URL.revokeObjectURL(url);\n    };\n})(scope);\n</script>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1760,
+        "y": 340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "37294705ceb56e64",
+        "type": "ui_template",
+        "z": "e6637fa400edd658",
+        "g": "26937763ed8964f4",
+        "group": "787ca6f3c3c3444b",
+        "name": "Indicador de conexao fisica",
+        "order": 5,
+        "width": 1,
+        "height": 1,
+        "format": "<style>\n    #indicador-fonte-fisica {\n        position: fixed;\n        top: 8px;\n        right: 20px;\n        z-index: 999999;\n        display: flex;\n        align-items: center;\n        gap: 14px;\n        padding: 8px 12px;\n        border-radius: 8px;\n        background: #20252b;\n        color: #fff;\n        font: 12px Arial, sans-serif;\n        box-shadow: 0 2px 8px #0005;\n    }\n\n    #seletor-fonte-cabecalho {\n        background: #333;\n        color: white;\n        border: 1px solid #666;\n        border-radius: 5px;\n        padding: 6px;\n        max-width: 145px;\n    }\n\n    #indicador-fonte-fisica .led {\n        width: 10px;\n        height: 10px;\n        border-radius: 50%;\n        flex-shrink: 0;\n        background: #777;\n    }\n\n    #indicador-fonte-fisica .online .led {\n        background: #20e878;\n        animation: piscar-lento 2.4s ease-in-out infinite;\n    }\n\n    #indicador-fonte-fisica .status {\n        font-size: 11px;\n        color: #ff5252;\n    }\n\n    #indicador-fonte-fisica .online .status {\n        color: #20e878;\n    }\n\n    #indicador-fonte-fisica .bloco-status {\n        display: flex;\n        align-items: center;\n        gap: 6px;\n    }\n\n    #indicador-fonte-fisica .grupo-status {\n    display: flex;\n    flex-direction: row;\n    align-items: center;\n    gap: 16px;\n    }\n    \n    #indicador-fonte-fisica .bloco-status {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    }\n\n    @keyframes piscar-lento {\n\n        0%,\n        100% {\n            opacity: 1;\n            box-shadow: 0 0 8px #20e878;\n        }\n\n        50% {\n            opacity: .35;\n            box-shadow: none;\n        }\n    }\n</style>\n\n<div id=\"indicador-fonte-fisica\">\n    <select id=\"seletor-fonte-cabecalho\"\n            aria-label=\"Selecionar fonte de dados\">\n        <option value=\"simulator\">SIMULATOR</option>\n        <option value=\"real\">ESP REAL</option>\n    </select>\n\n    <div class=\"grupo-status\">\n        <div id=\"status-fonte\" class=\"bloco-status\">\n            <span class=\"led\"></span>\n            <div>\n                <div id=\"indicador-nome-fonte\">SIMULATOR</div>\n                <div id=\"indicador-status\" class=\"status\">OFFLINE</div>\n            </div>\n        </div>\n\n        <div id=\"status-backend\" class=\"bloco-status\">\n            <span class=\"led\"></span>\n            <div>\n                <div>BACKEND</div>\n                <div id=\"indicador-backend-status\" class=\"status\">OFFLINE</div>\n            </div>\n        </div>\n    </div>\n</div>\n\n<script>\n    (function(scope) {\n    let fonteAtual = \"simulator\";\n    let fonteInicializada = false;\n    let backendOnline = false;\n\n    const seletor = document.getElementById(\n        \"seletor-fonte-cabecalho\"\n    );\n    const nome = document.getElementById(\n        \"indicador-nome-fonte\"\n    );\n    const status = document.getElementById(\n        \"indicador-status\"\n    );\n    const statusFonte = document.getElementById(\n        \"status-fonte\"\n    );\n    const statusBackend = document.getElementById(\n        \"status-backend\"\n    );\n    const textoBackend = document.getElementById(\n        \"indicador-backend-status\"\n    );\n\n    function atualizarFonte(online) {\n        nome.textContent =\n            fonteAtual === \"real\" ? \"ESP REAL\" : \"SIMULATOR\";\n\n        status.textContent = online ? \"ONLINE\" : \"OFFLINE\";\n        statusFonte.classList.toggle(\"online\", online);\n    }\n    function atualizarBackend(online) {\n    backendOnline = online;\n    textoBackend.textContent = online ? \"ONLINE\" : \"OFFLINE\";\n    statusBackend.classList.toggle(\"online\", online);\n    }\n    if (seletor) {\n        seletor.addEventListener(\"change\", function() {\n            fonteAtual = seletor.value;\n            fonteInicializada = true;\n\n            nome.textContent =\n                fonteAtual === \"real\" ? \"ESP REAL\" : \"SIMULATOR\";\n\n            scope.send({\n                payload: fonteAtual,\n                topic: \"selecionar_fonte\"\n            });\n        });\n    }\n\n    scope.$watch(\"msg\", function(msg) {\n        if (!msg) return;\n\n        const dados = msg.payload;\n\n        // Atualização independente do status do backend\n        if (dados && dados.topic === \"status_backend\") {\n            atualizarBackend(dados.backend_online === true);\n            return;\n        }\n\n        // Atualização da fonte selecionada\n        if (!dados || typeof dados !== \"object\") return;\n\n        if (!fonteInicializada && dados.source) {\n            fonteAtual = dados.source;\n            fonteInicializada = true;\n\n            if (seletor) {\n                seletor.value = fonteAtual;\n            }\n        }\n\n        if (dados.source) {\n            atualizarFonte(dados.online === true);\n        }\n    });\n})(scope);\n</script>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 500,
+        "y": 700,
+        "wires": [
+            [
+                "9e09a132c36ddca2"
+            ]
+        ]
+    },
+    {
+        "id": "c1b13a52922a8427",
+        "type": "link in",
+        "z": "e6637fa400edd658",
+        "g": "26937763ed8964f4",
+        "name": "link in 8",
+        "links": [
+            "ed31f6f4f5de9053"
+        ],
+        "x": 315,
+        "y": 700,
+        "wires": [
+            [
+                "37294705ceb56e64"
+            ]
+        ]
+    },
+    {
+        "id": "976a3225a4a5f302",
+        "type": "link in",
+        "z": "e6637fa400edd658",
+        "g": "26937763ed8964f4",
+        "name": "link in 9",
+        "links": [
+            "f3d0440559177f50"
+        ],
+        "x": 235,
+        "y": 700,
+        "wires": [
+            [
+                "37294705ceb56e64"
+            ]
+        ]
+    },
+    {
+        "id": "5b23f0d6b42546ba",
+        "type": "function",
+        "z": "e6637fa400edd658",
+        "g": "7d301d675b0ef2ee",
+        "name": "configurador de dados",
+        "func": "\n/*\n * CONFIG - SOBRE\n * Edite os textos, integrantes e contatos somente aqui.\n */\n\nmsg.payload = {\n    projeto: {\n        titulo: \"Integração ESP32 com comandos de voz e Node-RED\",\n\n        subtitulo:\n            \"Comando por voz, Comunicação e Visualização Web usando API REST HTTP\",\n\n        descricao:\n            \"Este projeto desenvolve um sistema IoT para monitoramento e controle remoto utilizando um ESP32 LORA e um monte de dados simulados. A solução permite visualizar dados, acompanhar o estado do botão físico do board e controlar um LED por meio de uma interface web e comandos de voz.\",\n\n        objetivo:\n            \"comunicação HTTP REST, processamento de dados, banco de dados e visualização em tempo real em uma única solução.\",\n\n        tecnologias: [\n            \"ESP32\",\n            \"Arduino / C++\",\n            \"API REST HTTP\",\n            \"Python / FastAPI\",\n            \"Node-RED\",\n            \"PostgreSQL\",\n            \"HTML, CSS e JavaScript\"\n        ],\n\n        funcionalidades: [\n            \"Monitoramento de temperatura, umidade e pressão\",\n            \"Visualização do estado do botão físico\",\n            \"Controle remoto do LED\",\n            \"Registro e consulta do histórico no PostgreSQL\",\n            \"Dashboard web para monitoramento e controle\",\n            \"Simulação do dispositivo para testes sem hardware físico\"\n        ],\n\n        repositorio:\n            \"https://github.com/rick-12q/Trabalho_03_RIC\",\n        \n        relatorio:\n            \"-\",\n\n        instituicao:\n            \"UNESP — Universidade Estadual Paulista\",\n\n        disciplina:\n            \"RIC — TRABALHO III\",\n\n        ano: \"2026\"\n    },\n\n    membros: [\n        {\n            nome: \"Luiz Henrique Corrêa Monteiro\",\n            funcao: \"Integrante do projeto\",\n            email: \"lh.monteiro@unesp.br\"\n        },\n        {\n            nome: \"Paulo de Melo Pereira Rodrigues Ramalho\",\n            funcao: \"Integrante do projeto\",\n            email: \"paulo.ramalho@unesp.br\"\n        }\n    ],\n\n    rodape: {\n        texto:\n            \"Projeto acadêmico desenvolvido para conclusão da disciplina de RIC.\",\n        versao: \"1.1.1\"\n    }\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1460,
+        "y": 240,
+        "wires": [
+            [
+                "35878a30578e3ac0"
+            ]
+        ]
+    },
+    {
+        "id": "35878a30578e3ac0",
+        "type": "ui_template",
+        "z": "e6637fa400edd658",
+        "g": "7d301d675b0ef2ee",
+        "group": "3827f62d045e9de8",
+        "name": "",
+        "order": 0,
+        "width": "18",
+        "height": "28",
+        "format": "<div class=\"about-page\" ng-if=\"about\">\n\n    <section class=\"about-hero\">\n        <div class=\"about-eyebrow\">\n            <span class=\"about-dot\"></span>\n            PROJETO II DE RIC · {{about.projeto.ano}}\n        </div>\n\n        <h1>{{about.projeto.titulo}}</h1>\n        <p class=\"about-subtitle\">{{about.projeto.subtitulo}}</p>\n\n        <p class=\"about-description\">{{about.projeto.descricao}}</p>\n\n        <div class=\"about-actions\">\n            <a class=\"about-button about-button-primary\" ng-href=\"{{about.projeto.repositorio}}\" target=\"_blank\"\n                rel=\"noopener noreferrer\">\n                <span class=\"about-button-icon\">↗</span>\n                Acessar repositório GitHub\n            </a>\n        \n            <a class=\"about-button about-button-secondary\" ng-href=\"{{about.projeto.relatorio}}\" target=\"_blank\"\n                rel=\"noopener noreferrer\" ng-if=\"about.projeto.relatorio\">\n                <span class=\"about-button-icon\">↓</span>\n                Acessar relatório PDF\n            </a>\n        </div>\n\n        <div class=\"about-meta\">\n            <div>\n                <span class=\"about-meta-label\">INSTITUIÇÃO</span>\n                <strong>{{about.projeto.instituicao}}</strong>\n            </div>\n            <div>\n                <span class=\"about-meta-label\">DISCIPLINA</span>\n                <strong>{{about.projeto.disciplina}}</strong>\n            </div>\n        </div>\n    </section>\n\n    <section class=\"about-section\">\n        <div class=\"about-section-heading\">\n            <span class=\"about-section-number\">01</span>\n            <div>\n                <h2>Sobre o projeto</h2>\n                <p>Objetivo e propósito da solução</p>\n            </div>\n        </div>\n\n        <div class=\"about-info-card\">\n            <div class=\"about-card-icon\">◎</div>\n            <div>\n                <h3>Objetivo</h3>\n                <p>{{about.projeto.objetivo}}</p>\n            </div>\n        </div>\n\n        <div class=\"about-section-heading about-subheading\">\n            <span class=\"about-section-number\">02</span>\n            <div>\n                <h2>Funcionalidades</h2>\n                <p>O que o sistema oferece</p>\n            </div>\n        </div>\n\n        <div class=\"about-feature-grid\">\n            <div class=\"about-feature\" ng-repeat=\"item in about.projeto.funcionalidades track by $index\">\n                <span class=\"about-feature-check\">✓</span>\n                <span>{{item}}</span>\n            </div>\n        </div>\n    </section>\n\n    <section class=\"about-section\">\n        <div class=\"about-section-heading\">\n            <span class=\"about-section-number\">03</span>\n            <div>\n                <h2>Tecnologias utilizadas</h2>\n                <p>Ferramentas e componentes do sistema</p>\n            </div>\n        </div>\n\n        <div class=\"about-tech-grid\">\n            <div class=\"about-tech\" ng-repeat=\"tech in about.projeto.tecnologias track by $index\">\n                <span class=\"about-tech-dot\"></span>\n                {{tech}}\n            </div>\n        </div>\n    </section>\n\n    <section class=\"about-section\">\n        <div class=\"about-section-heading\">\n            <span class=\"about-section-number\">04</span>\n            <div>\n                <h2>Equipe do projeto</h2>\n                <p>Integrantes e formas de contato</p>\n            </div>\n        </div>\n\n        <div class=\"about-team-grid\">\n            <article class=\"about-member\" ng-repeat=\"member in about.membros track by $index\">\n\n                <div class=\"about-avatar\">\n                    {{member.nome.charAt(0).toUpperCase()}}\n                </div>\n\n                <div class=\"about-member-info\">\n                    <h3>{{member.nome}}</h3>\n                    <p>{{member.funcao}}</p>\n\n                    <a class=\"about-email\" ng-href=\"mailto:{{member.email}}\" ng-if=\"member.email &&\n                              member.email.indexOf('@') > 0 &&\n                              member.email.indexOf('_AQUI') === -1 &&\n                              member.email.indexOf('INTEGRANTE') === -1 &&\n                              member.email.indexOf('SEGUNDO') === -1 &&\n                              member.email.indexOf('EMAIL_DO') === -1\">\n                        <span>✉</span>\n                        Enviar e-mail\n                    </a>\n\n                    <span class=\"about-email-pending\"\n                          ng-if=\"!member.email ||\n                                 member.email.indexOf('@') <= 0 ||\n                                 member.email.indexOf('_AQUI') !== -1 ||\n                                 member.email.indexOf('INTEGRANTE') !== -1 ||\n                                 member.email.indexOf('SEGUNDO') !== -1 ||\n                                 member.email.indexOf('EMAIL_DO') !== -1\">\n                        E-mail não configurado\n                    </span>\n                </div>\n            </article>\n        </div>\n    </section>\n\n    <footer class=\"about-footer\">\n        <div class=\"about-footer-brand\">\n            <span class=\"about-footer-mark\">IOT</span>\n            <div>\n                <strong>{{about.projeto.titulo}}</strong>\n                <span>{{about.rodape.texto}}</span>\n            </div>\n        </div>\n\n        <div class=\"about-footer-version\">\n            v{{about.rodape.versao}}\n        </div>\n    </footer>\n\n</div>\n\n<div class=\"about-loading\" ng-if=\"!about\">\n    Aguardando informações do projeto...\n</div>\n\n<style>\n    .about-page {\n        --about-bg: #111916;\n        --about-panel: #19231e;\n        --about-panel-hover: #202e25;\n        --about-border: #2c3b32;\n        --about-green: #52b788;\n        --about-green-light: #8ce0b0;\n        --about-text: #e2ebe5;\n        --about-muted: #94a69a;\n\n        box-sizing: border-box;\n        width: 100%;\n        padding: 28px;\n        color: var(--about-text);\n        background: var(--about-bg);\n        border: 1px solid var(--about-border);\n        border-radius: 16px;\n        font-family: Inter, \"Segoe UI\", Roboto, Arial, sans-serif;\n    }\n\n    .about-page *,\n    .about-page *::before,\n    .about-page *::after {\n        box-sizing: border-box;\n    }\n\n    .about-hero {\n        position: relative;\n        overflow: hidden;\n        padding: 34px;\n        background:\n            radial-gradient(ellipse at 95% 0%,\n                rgba(82, 183, 136, .14), transparent 48%),\n            linear-gradient(135deg, #1c3024, #17221b 75%);\n        border: 1px solid #344d3b;\n        border-radius: 14px;\n    }\n\n    .about-eyebrow {\n        display: flex;\n        align-items: center;\n        gap: 9px;\n        color: var(--about-green-light);\n        font-size: 10px;\n        font-weight: 800;\n        letter-spacing: 1.7px;\n    }\n\n    .about-dot,\n    .about-tech-dot {\n        flex: 0 0 auto;\n        width: 7px;\n        height: 7px;\n        background: var(--about-green);\n        border-radius: 50%;\n    }\n\n    .about-hero h1 {\n        max-width: 850px;\n        margin: 24px 0 12px;\n        color: #eff9f2;\n        font-size: clamp(25px, 3vw, 38px);\n        font-weight: 800;\n        line-height: 1.18;\n        letter-spacing: -1.1px;\n    }\n\n    .about-subtitle {\n        max-width: 850px;\n        margin: 0;\n        color: var(--about-green-light);\n        font-size: 14px;\n        line-height: 1.8;\n    }\n\n    .about-description {\n        max-width: 850px;\n        margin: 22px 0 0;\n        color: #c0d0c5;\n        font-size: 14px;\n        line-height: 1.9;\n    }\n\n    .about-actions {\n        display: flex;\n        flex-wrap: wrap;\n        gap: 12px;\n        margin-top: 25px;\n    }\n\n    .about-button {\n        display: inline-flex;\n        justify-content: center;\n        align-items: center;\n        gap: 10px;\n        min-height: 44px;\n        padding: 0 17px;\n        border: 1px solid transparent;\n        border-radius: 8px;\n        text-decoration: none !important;\n        font-size: 12px;\n        font-weight: 750;\n        transition: .2s ease;\n    }\n\n    .about-button-primary {\n        color: #102219 !important;\n        background: var(--about-green);\n        border-color: var(--about-green);\n    }\n\n    .about-button-primary:hover {\n        color: #08180f !important;\n        background: #74d3a1;\n        transform: translateY(-2px);\n    }\n\n    .about-button-icon {\n        font-size: 17px;\n    }\n\n    .about-meta {\n        display: grid;\n        grid-template-columns: repeat(2, minmax(0, 1fr));\n        gap: 20px;\n        margin-top: 32px;\n        padding-top: 24px;\n        border-top: 1px solid #34483a;\n    }\n\n    .about-meta>div {\n        display: flex;\n        flex-direction: column;\n        gap: 8px;\n        min-width: 0;\n    }\n\n    .about-meta-label {\n        color: #91a998;\n        font-size: 9px;\n        font-weight: 800;\n        letter-spacing: 1.3px;\n    }\n\n    .about-meta strong {\n        color: #e0ece3;\n        font-size: 12px;\n        line-height: 1.6;\n        font-weight: 600;\n    }\n\n    .about-section {\n        margin-top: 34px;\n    }\n\n    .about-section-heading {\n        display: flex;\n        align-items: center;\n        gap: 15px;\n        margin-bottom: 19px;\n    }\n\n    .about-section-number {\n        display: flex;\n        flex: 0 0 42px;\n        width: 42px;\n        height: 42px;\n        align-items: center;\n        justify-content: center;\n        color: var(--about-green-light);\n        background: #22382a;\n        border: 1px solid #355341;\n        border-radius: 10px;\n        font-size: 12px;\n        font-weight: 800;\n    }\n\n    .about-section-heading h2 {\n        margin: 0;\n        color: #e5f0e8;\n        font-size: 18px;\n        font-weight: 750;\n        letter-spacing: -.3px;\n    }\n\n    .about-section-heading p {\n        margin: 5px 0 0;\n        color: var(--about-muted);\n        font-size: 12px;\n    }\n\n    .about-info-card {\n        display: flex;\n        align-items: flex-start;\n        gap: 16px;\n        padding: 22px;\n        background: var(--about-panel);\n        border: 1px solid var(--about-border);\n        border-radius: 12px;\n    }\n\n    .about-card-icon {\n        display: flex;\n        flex: 0 0 40px;\n        width: 40px;\n        height: 40px;\n        align-items: center;\n        justify-content: center;\n        color: var(--about-green-light);\n        background: #253b2c;\n        border-radius: 10px;\n        font-size: 23px;\n    }\n\n    .about-info-card h3,\n    .about-member h3 {\n        margin: 0;\n        color: #e5f0e8;\n        font-size: 14px;\n        font-weight: 750;\n    }\n\n    .about-info-card p {\n        margin: 9px 0 0;\n        color: #aebfb3;\n        font-size: 13px;\n        line-height: 1.9;\n    }\n\n    .about-subheading {\n        margin-top: 34px;\n    }\n\n    .about-feature-grid {\n        display: grid;\n        grid-template-columns: repeat(2, minmax(0, 1fr));\n        gap: 10px;\n    }\n\n    .about-feature {\n        display: flex;\n        align-items: flex-start;\n        gap: 11px;\n        padding: 15px;\n        color: #c5d4c9;\n        background: var(--about-panel);\n        border: 1px solid var(--about-border);\n        border-radius: 9px;\n        font-size: 12px;\n        line-height: 1.7;\n        transition: background .2s, border-color .2s;\n    }\n\n    .about-feature:hover {\n        background: var(--about-panel-hover);\n        border-color: #476550;\n    }\n\n    .about-feature-check {\n        color: var(--about-green-light);\n        font-size: 15px;\n        font-weight: 800;\n    }\n\n    .about-tech-grid {\n        display: flex;\n        flex-wrap: wrap;\n        gap: 10px;\n    }\n\n    .about-tech {\n        display: inline-flex;\n        align-items: center;\n        gap: 9px;\n        padding: 11px 14px;\n        color: #c9dace;\n        background: #1a2820;\n        border: 1px solid #304639;\n        border-radius: 8px;\n        font-size: 12px;\n        font-weight: 650;\n    }\n\n    .about-tech-dot {\n        width: 6px;\n        height: 6px;\n    }\n\n    .about-team-grid {\n        display: grid;\n        grid-template-columns: repeat(2, minmax(0, 1fr));\n        gap: 14px;\n    }\n\n    .about-member {\n        display: flex;\n        align-items: flex-start;\n        gap: 15px;\n        min-width: 0;\n        padding: 21px;\n        background: var(--about-panel);\n        border: 1px solid var(--about-border);\n        border-radius: 12px;\n        transition: border-color .2s, transform .2s;\n    }\n\n    .about-member:hover {\n        border-color: #4d7558;\n        transform: translateY(-2px);\n    }\n\n    .about-avatar {\n        display: flex;\n        flex: 0 0 46px;\n        width: 46px;\n        height: 46px;\n        align-items: center;\n        justify-content: center;\n        color: #d9f5e3;\n        background: linear-gradient(145deg, #376849, #203b2a);\n        border: 1px solid #4b7859;\n        border-radius: 12px;\n        font-size: 18px;\n        font-weight: 800;\n    }\n\n    .about-member-info {\n        min-width: 0;\n    }\n\n    .about-member h3 {\n        overflow-wrap: anywhere;\n        line-height: 1.6;\n    }\n\n    .about-member-info>p {\n        margin: 6px 0 14px;\n        color: var(--about-muted);\n        font-size: 12px;\n    }\n\n    .about-email,\n    .about-email-pending {\n        display: inline-flex;\n        align-items: center;\n        gap: 7px;\n        color: var(--about-green-light) !important;\n        font-size: 12px;\n        font-weight: 700;\n    }\n\n    .about-email {\n        text-decoration: none !important;\n    }\n\n    .about-email:hover {\n        color: #c0f7d4 !important;\n        text-decoration: underline !important;\n    }\n\n    .about-email-pending {\n        color: #899a8e !important;\n        font-size: 11px;\n        font-weight: 500;\n    }\n\n    .about-footer {\n        display: flex;\n        justify-content: space-between;\n        align-items: center;\n        gap: 18px;\n        margin-top: 36px;\n        padding: 22px 0 0;\n        border-top: 1px solid var(--about-border);\n    }\n\n    .about-footer-brand {\n        display: flex;\n        align-items: center;\n        gap: 13px;\n        min-width: 0;\n    }\n\n    .about-footer-mark {\n        display: flex;\n        flex: 0 0 40px;\n        width: 40px;\n        height: 40px;\n        align-items: center;\n        justify-content: center;\n        color: #d7f5e1;\n        background: #244631;\n        border: 1px solid #3b6548;\n        border-radius: 10px;\n        font-size: 11px;\n        font-weight: 850;\n        letter-spacing: .5px;\n    }\n\n    .about-footer-brand>div {\n        display: flex;\n        flex-direction: column;\n        gap: 5px;\n    }\n\n    .about-footer-brand strong {\n        color: #dce9df;\n        font-size: 11px;\n    }\n\n    .about-footer-brand>div>span {\n        color: #84978a;\n        font-size: 10px;\n        line-height: 1.6;\n    }\n\n    .about-footer-version {\n        flex: 0 0 auto;\n        padding: 7px 10px;\n        color: #9db8a4;\n        background: #1c2b22;\n        border: 1px solid #304739;\n        border-radius: 6px;\n        font-size: 10px;\n        font-weight: 700;\n    }\n\n    .about-loading {\n        padding: 30px;\n        color: #94a69a;\n        background: #111916;\n        border-radius: 12px;\n        text-align: center;\n    }\n\n    @media (max-width: 700px) {\n        .about-page {\n            padding: 14px;\n        }\n\n        .about-hero {\n            padding: 22px;\n        }\n\n        .about-meta,\n        .about-feature-grid,\n        .about-team-grid {\n            grid-template-columns: 1fr;\n        }\n\n        .about-hero h1 {\n            font-size: 27px;\n        }\n\n        .about-footer {\n            align-items: flex-start;\n        }\n    }\n    .about-button-secondary {\n    color: #dce9df !important;\n    background: #202e25;\n    border-color: #405746;\n}\n\n.about-button-secondary:hover {\n    color: #ffffff !important;\n    background: #2b4132;\n    border-color: #52b788;\n    transform: translateY(-2px);\n}\n.about-button-secondary {\ncolor: #dce9df !important;\nbackground: #202e25;\nborder-color: #405746;\n}\n\n.about-button-secondary:hover {\ncolor: #ffffff !important;\nbackground: #2b4132;\nborder-color: #52b788;\ntransform: translateY(-2px);\n}\n</style>\n\n<script>\n    (function(scope) {\n    scope.about = null;\n\n    scope.$watch(\"msg\", function(msg) {\n        if (msg && msg.payload && msg.payload.projeto &&\n            msg.payload.membros) {\n            scope.about = msg.payload;\n        }\n    });\n})(scope);\n</script>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1760,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f83c4a60686b8781",
+        "type": "inject",
+        "z": "e6637fa400edd658",
+        "g": "7d301d675b0ef2ee",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 1140,
+        "y": 240,
+        "wires": [
+            [
+                "5b23f0d6b42546ba"
+            ]
+        ]
+    },
+    {
+        "id": "55f0edcc2769e5b6",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6",
+            "node-red-contrib-postgresql": "0.16.2"
+        }
+    }
+]
