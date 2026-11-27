@@ -85,7 +85,7 @@ function setupLinks(){
 }
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 async function handleSpeech(text){
- const phrase=text.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");
+ const phrase=text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
  $("transcript").textContent=`Reconhecido: “${text}”`;
  let state=null;
  if(/(ligar|acender|liga).*(luz|led)|(luz|led).*(ligar|acender)/.test(phrase))state=true;
