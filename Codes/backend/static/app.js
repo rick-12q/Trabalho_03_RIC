@@ -58,7 +58,7 @@ async function refresh(){
 async function refreshEvents(){
  const [events,history]=await Promise.all([api("/api/events"),api("/api/telemetry/history?limit=8")]);
  const list=$("eventList");
- const rows=[...events.map(e=>({time:e.time,text:e.phrase?`Voz: “${e.phrase}” → ${e.action}`:e.text})),...history.slice(-3).map(h=>({time:h.timestamp,text:`Sensores da casa · ${h.temperature} °C / ${h.humidity}% / ${h.pressure} hPa`}))].slice(0,5);
+ const rows=[...events.map(e=>({time:e.time,text:e.phrase?`Voz: “${e.phrase}” → ${e.action}`:e.text})),...history.slice(-3).map(h=>({time:h.timestamp,text:h.temperature==null?"Telemetria recebida do ESP32":`Sensores da casa · ${h.temperature} °C / ${h.humidity}% / ${h.pressure} hPa`}))].slice(0,5);
  list.innerHTML=rows.length?rows.map(e=>`<div class="event"><i class="event-mark"></i><span>${escapeHtml(e.text||"Evento")}</span><time>${new Date(e.time).toLocaleTimeString("pt-BR")}</time></div>`).join(""):'<div class="empty">Nenhum evento registrado ainda.</div>';
  const latestVoice=events.find(e=>e.phrase); $("lastVoice").textContent=latestVoice?`“${latestVoice.phrase}” · ${latestVoice.action}`:"Nenhum comando recebido.";
 }

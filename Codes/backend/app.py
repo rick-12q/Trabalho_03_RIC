@@ -1,7 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 from dotenv import load_dotenv
 from pathlib import Path
 from collections import deque
@@ -49,9 +49,9 @@ class SourceBody(BaseModel):
 
 class Telemetry(BaseModel):
     device_id: str
-    temperature: float = 24.0
-    humidity: float = 55.0
-    pressure: float = 1013.0
+    temperature: float | None = None
+    humidity: float | None = None
+    pressure: float | None = None
     button_state: bool = False
     led_state: bool | None = None
     rssi: int | None = None
@@ -81,13 +81,18 @@ class VoiceEvent(BaseModel):
 def home():
     return (BASE / "static" / "index.html").read_text(encoding="utf-8")
 
+@app.get("/health")
+def health():
+    return {"status": "ok", "service": "esp32-voice-panel"}
+
 @app.get("/api/status")
 def status():
     did = active_id()
     d = state["devices"].get(did, {})
     return {
         "source": state["source"], "device_id": did,
-        "online": device_online(did) and (state["source"] != "simulator" or state["simulator_running"]), "last_seen": d.get("last_seen"),
+        "online": device_online(did) and (state["source"] != "simulator" or state["simulator_running"]),
+        "last_seen": d.get("last_seen"),
         "led_state": state["led"] if state["source"] == "simulator" else d.get("led_state", state["led"]),
         "button_state": d.get("button_state", False),
         "simulator_running": state["simulator_running"],
@@ -175,10 +180,7 @@ def simulator_start():
 @app.post("/api/simulator/stop")
 def simulator_stop():
     state["simulator_running"] = False
-    state["events"].appendleft({
-        "time": now(),
-        "text": "Simulador desligado — dispositivo offline"
-    })
+    state["events"].appendleft({"time": now(), "text": "Simulador desligado — dispositivo offline"})
     return {"ok": True, "running": False, "online": False}
 
 @app.post("/api/simulator/button")
@@ -188,11 +190,7 @@ def simulator_button(body: SimulatorButtonBody):
     device = state["devices"].setdefault(SIM_ID, {})
     device["button_state"] = body.state
     device["last_seen"] = now()
-    return {
-        "ok": True,
-        "button_state": body.state,
-        "device_id": SIM_ID
-    }
+    return {"ok": True, "button_state": body.state, "device_id": SIM_ID}
 
 @app.on_event("startup")
 async def simulator_loop():
@@ -200,14 +198,13 @@ async def simulator_loop():
         while True:
             if state["source"] == "simulator" and state["simulator_running"]:
                 d = state["devices"].get(SIM_ID, {})
-                led_state = state["led"]
                 payload = Telemetry(
                     device_id=SIM_ID,
                     temperature=round(23.5 + random.uniform(-0.5, 0.8), 1),
                     humidity=round(52 + random.uniform(-2, 2), 1),
                     pressure=round(1012 + random.uniform(-1, 1), 1),
                     button_state=d.get("button_state", False),
-                    led_state=led_state,
+                    led_state=state["led"],
                     rssi=-45
                 )
                 telemetry(payload)

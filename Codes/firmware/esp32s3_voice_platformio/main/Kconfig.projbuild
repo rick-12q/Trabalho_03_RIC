@@ -1,0 +1,15 @@
+menu "Voice Assistant App"
+
+    config VA_LIGHT_GPIO
+        int "GPIO driven by voice and panel commands"
+        default 2
+
+    config VA_STATUS_LED_GPIO
+        int "Status LED GPIO (-1 = disabled)"
+        default -1
+
+    config VA_RGB_SHOWS_LISTENING
+        bool "Flash RGB LED white while listening"
+        default n
+
+endmenu
