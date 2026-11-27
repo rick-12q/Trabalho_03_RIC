@@ -1,0 +1,4 @@
+description: Wake word + offline speech commands (ESP-SR AFE, WakeNet, MultiNet)
+dependencies:
+  idf: ">=5.3"
+  espressif/esp-sr: "^2.1.0"

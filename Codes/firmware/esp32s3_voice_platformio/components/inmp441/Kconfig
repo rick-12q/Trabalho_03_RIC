@@ -1,0 +1,51 @@
+menu "Microphone (INMP441)"
+
+    config VA_DUAL_MIC
+        bool "Use two INMP441 microphones"
+        default n
+        help
+            Off: one INMP441 (AFE input "M").
+            On: two INMP441 sharing SCK/WS/SD, one with L/R=GND and one with L/R=3V3
+            (AFE input "MM", enables 2-mic source separation).
+
+    config VA_MIC_LR_HIGH
+        bool "Single mic: L/R pin is tied to 3V3 (right slot)"
+        depends on !VA_DUAL_MIC
+        default n
+        help
+            Leave off if the mic's L/R pin goes to GND (recommended).
+
+    config VA_I2S_SCK_GPIO
+        int "SCK (BCLK) GPIO"
+        default 5
+
+    config VA_I2S_WS_GPIO
+        int "WS (LRCLK) GPIO"
+        default 4
+
+    config VA_I2S_SD_GPIO
+        int "SD (data) GPIO"
+        default 6
+        help
+            With two mics, both SD pins go to this one GPIO.
+
+    config VA_MIC_GAIN_SHIFT
+        int "Mic 32->16 bit right shift (lower = louder)"
+        range 9 18
+        default 16
+        help
+            INMP441 sends 24-bit audio in a 32-bit slot. 16 = unity (no extra gain),
+            each step down doubles the level (+6 dB).
+            Aim for normal speech at ~1 m peaking around 5000-20000 with "clipped 0".
+            Clipping -> raise it. Speech peaks under ~2000 -> lower it.
+
+    config VA_SWAP_MICS
+        bool "Swap left/right mic channels"
+        depends on VA_DUAL_MIC
+        default n
+
+    config VA_PRINT_MIC_LEVELS
+        bool "Print mic levels every second (wiring/gain check)"
+        default y
+
+endmenu

@@ -2,6 +2,8 @@
 #include "esp_log.h"
 #include "esp_event.h"
 #include "esp_netif.h"
+#include "esp_wifi_default.h"
+#include "lwip/inet.h"
 #include "esp_wifi.h"
 #include "esp_mac.h"
 #include "nvs_flash.h"
@@ -165,9 +167,11 @@ void send_telemetry() {
     cJSON_AddBoolToObject(root, "button_state", false);
     cJSON_AddBoolToObject(root, "led_state", devices_ptr->light.is_on());
     esp_netif_t *netif = esp_netif_get_handle_from_ifkey("WIFI_STA_DEF");
-    esp_netif_ip_info_t ip = {};
-    if (netif && esp_netif_get_ip_info(netif, &ip) == ESP_OK)
-        cJSON_AddNumberToObject(root, "rssi", 0);
+    wifi_ap_record_t ap_info = {};
+    if (esp_wifi_sta_get_ap_info(&ap_info) == ESP_OK)
+        cJSON_AddNumberToObject(root, "rssi", ap_info.rssi);
+    else
+        cJSON_AddNullToObject(root, "rssi");
     char *json = cJSON_PrintUnformatted(root);
     if (json) {
         request_api("POST", "/api/telemetry", json);
@@ -260,7 +264,13 @@ extern "C" void app_main(void) {
         const bool listening = state == va::VoiceState::Listening;
         devices_ptr->status_led.set(listening);
 #if CONFIG_VA_RGB_SHOWS_LISTENING
-        if (listening) devices_ptr->rgb.set(va::RgbLed::Color::White);
+        static va::RgbLed::Color previous = va::RgbLed::Color::Off;
+        if (listening) {
+            previous = devices_ptr->rgb.color();
+            devices_ptr->rgb.set(va::RgbLed::Color::White);
+        } else if (devices_ptr->rgb.color() == va::RgbLed::Color::White) {
+            devices_ptr->rgb.set(previous);
+        }
 #endif
     });
 
@@ -273,7 +283,7 @@ extern "C" void app_main(void) {
         snprintf(event.phrase, sizeof(event.phrase), "%s", phrase ? phrase : "");
         snprintf(event.action, sizeof(event.action), "recognized");
         if (id == static_cast<int>(Cmd::LightOn) || id == static_cast<int>(Cmd::LightToggle))
-            snprintf(event.action, sizeof(event.action), "led_on");
+            snprintf(event.action, sizeof(event.action), "%s", devices_ptr->light.is_on() ? "led_on" : "led_off");
         else if (id == static_cast<int>(Cmd::LightOff))
             snprintf(event.action, sizeof(event.action), "led_off");
         xQueueSend(voice_events, &event, 0);
