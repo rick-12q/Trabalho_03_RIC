@@ -79,7 +79,7 @@ void update_api_host_from_gateway() {
     esp_netif_ip_info_t info = {};
     if (esp_netif_get_ip_info(netif, &info) != ESP_OK || info.gw.addr == 0) return;
     char gateway[16] = {};
-    esp_ip4addr_ntoa(&info.gw, gateway, sizeof(gateway));
+    ip4addr_ntoa_r(&info.gw, gateway, sizeof(gateway));
     snprintf(api_base, sizeof(api_base), "http://%s:%d", gateway, API_PORT);
     ESP_LOGI(TAG, "Notebook/API inferred from hotspot gateway: %s", api_base);
 }
@@ -250,7 +250,12 @@ extern "C" void app_main(void) {
     static Devices devices{light, status_led, rgb};
     devices_ptr = &devices;
 
-    ESP_ERROR_CHECK(nvs_flash_init());
+    esp_err_t nvs_err = nvs_flash_init();
+    if (nvs_err == ESP_ERR_NVS_NO_FREE_PAGES || nvs_err == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+        ESP_ERROR_CHECK(nvs_flash_erase());
+        nvs_err = nvs_flash_init();
+    }
+    ESP_ERROR_CHECK(nvs_err);
     ESP_ERROR_CHECK(light.begin());
     ESP_ERROR_CHECK(status_led.begin());
     if (rgb.begin() != ESP_OK) ESP_LOGW(TAG, "RGB LED unavailable");
