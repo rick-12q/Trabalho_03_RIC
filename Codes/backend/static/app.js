@@ -47,6 +47,9 @@ async function refresh(){
   $("windowGlow").style.opacity=s.led_state?".55":".12";
   $("buttonText").textContent=s.button_state?"Pressionado":"Não pressionado";
   $("buttonChip").textContent=s.button_state?"ATIVO":"INATIVO"; $("buttonChip").classList.toggle("active",!!s.button_state);
+  $("simButton").hidden=s.source!=="simulator";
+  $("simButton").textContent=s.button_state?"Soltar botão":"Pressionar botão";
+  $("simButton").setAttribute("aria-pressed",String(!!s.button_state));
   $("simState").textContent=s.simulator_running?"Em execução":"Parado";
   document.querySelector(".pulse-dot").classList.toggle("running",s.simulator_running);
   await refreshEvents();
@@ -61,27 +64,45 @@ async function refreshEvents(){
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 $("ledToggle").addEventListener("click",async()=>{try{await post("/api/actuators/led",{state:!currentStatus.led_state});await refresh()}catch(e){alert("Não foi possível enviar o comando: "+e.message)}});
+$("simButton").addEventListener("click",async()=>{
+ const nextState=!currentStatus.button_state;
+ try{await post("/api/simulator/button",{state:nextState});await refresh()}
+ catch(e){alert("Não foi possível alterar o botão virtual: "+e.message)}
+});
 $("applySource").onclick=async()=>{await post("/api/source",{source:$("sourceSelect").value});await refresh()};
 $("refreshStatus").onclick=refresh;$("refreshBtn").onclick=refresh;
 $("startSim").onclick=async()=>{await post("/api/simulator/start");await refresh()};
 $("stopSim").onclick=async()=>{await post("/api/simulator/stop");await refresh()};
 function setupLinks(){
- const cfg={repo:"",report:"",node:"http://localhost:1880",nora:""};
- // Atualize também os valores em backend/.env; os links abaixo são lidos do endpoint /api/links.
- api("/api/links").then(v=>{for(const [key,id] of Object.entries({repo:"repoLink",report:"reportLink",node:"nodeLink",nora:"noraLink"})){const a=$(id);if(v[key]){a.href=v[key]}else{a.href="#";a.addEventListener("click",e=>{e.preventDefault();alert("Configure este endereço em backend/.env e reinicie o servidor.")},{once:true})}}}).catch(()=>{});
+ const cfg={repo:"repoLink",report:"reportLink"};
+ api("/api/links").then(v=>{
+  for(const [key,id] of Object.entries(cfg)){
+   const a=$(id);
+   if(v[key]){a.href=v[key]}
+   else{a.href="#";a.addEventListener("click",e=>{e.preventDefault();alert("Configure este endereço em backend/.env e reinicie o servidor.")},{once:true})}
+  }
+ }).catch(()=>{});
 }
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-function handleSpeech(text){
- const phrase=text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+async function handleSpeech(text){
+ const phrase=text.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");
  $("transcript").textContent=`Reconhecido: “${text}”`;
  let state=null;
  if(/(ligar|acender|liga).*(luz|led)|(luz|led).*(ligar|acender)/.test(phrase))state=true;
  if(/(desligar|apagar|desliga).*(luz|led)|(luz|led).*(desligar|apagar)/.test(phrase))state=false;
- if(state!==null)post("/api/commands",{command:"led",state,origin:"browser-voice"}).then(refresh).catch(console.error);
+ const action=state===true?"led_on":state===false?"led_off":"recognized";
+ try{
+  await post("/api/events/voice",{device_id:currentStatus.device_id||"esp32-simulator-001",phrase:text,action});
+  if(state!==null) await post("/api/commands",{command:"led",state,origin:"browser-voice"});
+  await refresh();
+ }catch(e){
+  $("micHint").textContent="Falha ao enviar o comando ao backend: "+e.message;
+  console.error(e);
+ }
 }
 $("startVoice").onclick=()=>{
  if(!SpeechRecognition){$("micHint").textContent="Este navegador não oferece Web Speech API. Use Chrome/Edge e localhost ou HTTPS.";return}
- if(!voiceRecognition){voiceRecognition=new SpeechRecognition();voiceRecognition.lang="pt-BR";voiceRecognition.continuous=true;voiceRecognition.interimResults=false;voiceRecognition.onresult=e=>{const t=e.results[e.results.length-1][0].transcript;handleSpeech(t)};voiceRecognition.onerror=e=>$("micHint").textContent=`Erro: ${e.error}`;voiceRecognition.onend=()=>$("micStatus").textContent="Microfone desligado"}
+ if(!voiceRecognition){voiceRecognition=new SpeechRecognition();voiceRecognition.lang="pt-BR";voiceRecognition.continuous=true;voiceRecognition.interimResults=false;voiceRecognition.onresult=e=>{const t=e.results[e.results.length-1][0].transcript;handleSpeech(t)};voiceRecognition.onerror=e=>$("micHint").textContent=`Erro: ${e.error}`;voiceRecognition.onend=()=>{$("micStatus").textContent="Microfone desligado";$("micButton").classList.remove("listening")}}
  voiceRecognition.start();$("micStatus").textContent="Ouvindo…";$("micHint").textContent="Diga: ligar luz ou desligar luz";$("micButton").classList.add("listening");
 };
 $("stopVoice").onclick=()=>{if(voiceRecognition)voiceRecognition.stop();$("micStatus").textContent="Microfone desligado";$("micButton").classList.remove("listening")};
