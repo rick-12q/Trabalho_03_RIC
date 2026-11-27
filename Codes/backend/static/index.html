@@ -74,7 +74,7 @@
         <article class="control-card glass">
           <div class="section-head"><div><span class="eyebrow">ATUADORES</span><h3>Controles rápidos</h3></div><span class="device-tag">ESP32-S3</span></div>
           <div class="actuator-row"><div class="actuator-symbol bulb" id="bulbIcon">✦</div><div class="actuator-info"><b>Luz interna</b><small id="ledText">Desligada</small></div><button class="toggle" id="ledToggle" aria-label="Alternar LED"><span></span></button></div>
-          <div class="actuator-row"><div class="actuator-symbol button-symbol">●</div><div class="actuator-info"><b>Botão físico</b><small id="buttonText">Não pressionado</small></div><span class="state-chip" id="buttonChip">INATIVO</span></div>
+          <div class="actuator-row"><div class="actuator-symbol button-symbol">●</div><div class="actuator-info"><b>Botão físico</b><small id="buttonText">Não pressionado</small></div><span class="state-chip" id="buttonChip">INATIVO</span><button class="btn secondary sim-button" id="simButton" type="button">Pressionar botão</button></div>
           <div class="voice-box"><div class="voice-orb">⌁</div><div><b>Comando de voz</b><small>O último comando reconhecido</small><p id="lastVoice">Nenhum comando recebido.</p></div></div>
         </article>
       </div>
@@ -100,7 +100,7 @@
           <div class="button-row"><button class="btn primary" id="startVoice">Iniciar reconhecimento</button><button class="btn secondary" id="stopVoice">Parar</button></div>
           <div class="transcript" id="transcript">Aguardando fala…</div>
         </article>
-        <article class="glass config-panel"><div class="section-head"><div><span class="eyebrow">SERVICE STATUS</span><h3>Serviços</h3></div></div><div class="service-line"><span>Backend API</span><b class="service-ok">● Online</b></div><div class="service-line"><span>ESP32 ativo</span><b id="serviceDevice">● Verificando</b></div><div class="service-line"><span>Node-RED</span><b class="service-neutral">● Configurar URL</b></div><p class="hint">O painel não inicia processos externos do Windows. Inicie o backend pelo terminal; o estado acima verifica a API que está servindo esta página.</p></article>
+        <article class="glass config-panel"><div class="section-head"><div><span class="eyebrow">SERVICE STATUS</span><h3>Serviços</h3></div></div><div class="service-line"><span>Backend API</span><b class="service-ok">● Online</b></div><div class="service-line"><span>ESP32 ativo</span><b id="serviceDevice">● Verificando</b></div><p class="hint">O painel não inicia processos externos do Windows. Inicie o backend pelo terminal; o estado acima verifica a API que está servindo esta página.</p></article>
       </div>
     </section>
 
@@ -109,12 +109,10 @@
       <div class="links-grid">
         <a class="link-card glass" id="repoLink" href="#" target="_blank" rel="noreferrer"><span class="link-icon">⌘</span><div><b>Repositório Git</b><small>Código-fonte e versões</small></div><span>↗</span></a>
         <a class="link-card glass" id="reportLink" href="#" target="_blank" rel="noreferrer"><span class="link-icon">▤</span><div><b>Relatório</b><small>Documentação técnica</small></div><span>↗</span></a>
-        <a class="link-card glass" id="nodeLink" href="#" target="_blank" rel="noreferrer"><span class="link-icon">⌘</span><div><b>Node-RED</b><small>Fluxos e automações</small></div><span>↗</span></a>
-        <a class="link-card glass" id="noraLink" href="#" target="_blank" rel="noreferrer"><span class="link-icon">⌁</span><div><b>Smart NORA</b><small>Integração com Google Home</small></div><span>↗</span></a>
       </div>
       <div class="hint glass">Edite os endereços no arquivo <code>backend/.env</code> e reinicie o servidor para atualizar os links.</div>
     </section>
-    <footer>HABITAT CONTROL <span>•</span> ESP32-S3 / NODE-RED</footer>
+    <footer>HABITAT CONTROL <span>•</span> ESP32-S3</footer>
   </main>
 </div>
 <script src="/static/app.js"></script>
