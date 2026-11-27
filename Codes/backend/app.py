@@ -87,7 +87,7 @@ def status():
     d = state["devices"].get(did, {})
     return {
         "source": state["source"], "device_id": did,
-        "online": device_online(did), "last_seen": d.get("last_seen"),
+        "online": device_online(did) and (state["source"] != "simulator" or state["simulator_running"]), "last_seen": d.get("last_seen"),
         "led_state": state["led"] if state["source"] == "simulator" else d.get("led_state", state["led"]),
         "button_state": d.get("button_state", False),
         "simulator_running": state["simulator_running"],
@@ -175,7 +175,11 @@ def simulator_start():
 @app.post("/api/simulator/stop")
 def simulator_stop():
     state["simulator_running"] = False
-    return {"ok": True, "running": False}
+    state["events"].appendleft({
+        "time": now(),
+        "text": "Simulador desligado — dispositivo offline"
+    })
+    return {"ok": True, "running": False, "online": False}
 
 @app.post("/api/simulator/button")
 def simulator_button(body: SimulatorButtonBody):
