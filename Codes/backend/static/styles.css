@@ -19,3 +19,16 @@
   .btn{font-size:12px;min-height:42px}
   .sim-button{font-size:11px;padding:9px 11px}
 }
+
+
+/* Controles do LED RGB */
+.rgb-panel{padding:15px 0;border-bottom:1px solid var(--line)}
+.rgb-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.rgb-heading b{font-size:12px;color:#dce7eb}
+.rgb-heading small{font-size:10px;color:var(--muted)}
+.rgb-controls{display:flex;align-items:center;gap:10px}
+.rgb-choice{width:34px;height:34px;border:2px solid #ffffff24;border-radius:50%;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.rgb-choice:hover{transform:translateY(-2px) scale(1.05)}
+.rgb-choice.selected{border-color:#f2f7f8;box-shadow:0 0 0 3px #ffffff20,0 0 15px currentColor}
+.rgb-red{background:#ff5555;color:#ff5555}.rgb-green{background:#52d68a;color:#52d68a}.rgb-blue{background:#579cff;color:#579cff}
+.rgb-off{background:#29363e;color:#dce5e9;font-size:19px;line-height:1}

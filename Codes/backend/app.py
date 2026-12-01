@@ -21,6 +21,7 @@ state = {
     "source": os.getenv("ACTIVE_SOURCE", "simulator"),
     "devices": {},
     "led": False,
+    "rgb_color": "off",
     "button_state": False,
     "commands": deque(maxlen=100),
     "history": deque(maxlen=500),
@@ -54,6 +55,8 @@ class Telemetry(BaseModel):
     pressure: float | None = None
     button_state: bool = False
     led_state: bool | None = None
+    rgb_color: str | None = None
+    sensor_mode: str = "physical"
     rssi: int | None = None
 
 class LedBody(BaseModel):
@@ -61,7 +64,8 @@ class LedBody(BaseModel):
 
 class CommandBody(BaseModel):
     command: str = "led"
-    state: bool
+    state: bool | None = None
+    color: str | None = None
     origin: str = "panel"
 
 class AckBody(BaseModel):
@@ -94,6 +98,8 @@ def status():
         "online": device_online(did) and (state["source"] != "simulator" or state["simulator_running"]),
         "last_seen": d.get("last_seen"),
         "led_state": state["led"] if state["source"] == "simulator" else d.get("led_state", state["led"]),
+        "rgb_color": state["rgb_color"] if state["source"] == "simulator" else d.get("rgb_color", "off"),
+        "sensor_mode": d.get("sensor_mode", "simulated" if state["source"] == "simulator" else "unknown"),
         "button_state": d.get("button_state", False),
         "simulator_running": state["simulator_running"],
         "temperature": d.get("temperature"), "humidity": d.get("humidity"),
@@ -112,8 +118,11 @@ def telemetry(body: Telemetry):
     payload = body.model_dump()
     payload["last_seen"] = now()
     state["devices"][body.device_id] = payload
-    if body.device_id == active_id() and body.led_state is not None:
-        state["led"] = body.led_state
+    if body.device_id == active_id():
+        if body.led_state is not None:
+            state["led"] = body.led_state
+        if body.rgb_color is not None:
+            state["rgb_color"] = body.rgb_color.lower()
     state["history"].append({"timestamp": now(), **payload})
     return {"ok": True}
 
@@ -127,26 +136,47 @@ def history(limit: int = 100):
 
 @app.post("/api/commands")
 def create_command(body: CommandBody):
-    if body.command != "led":
-        raise HTTPException(400, "Comando não suportado neste exemplo")
+    if body.command == "led":
+        if body.state is None:
+            raise HTTPException(400, "O comando led exige state true ou false")
+    elif body.command == "rgb":
+        if not body.color or body.color.lower() not in {"off", "red", "green", "blue"}:
+            raise HTTPException(400, "A cor RGB deve ser off, red, green ou blue")
+    else:
+        raise HTTPException(400, "Comando não suportado")
+
+    color = body.color.lower() if body.color else None
     cmd = {
         "command_id": str(uuid.uuid4()), "device_id": active_id(),
-        "command": body.command, "state": body.state,
+        "command": body.command, "state": body.state, "color": color,
         "origin": body.origin, "created_at": now(), "status": "pending"
     }
     state["commands"].append(cmd)
+
     if state["source"] == "simulator":
-        state["led"] = body.state
         d = state["devices"].setdefault(SIM_ID, {})
-        d.update({"led_state": body.state, "last_seen": now()})
+        if body.command == "led":
+            state["led"] = bool(body.state)
+            d["led_state"] = bool(body.state)
+            description = "luz ligada" if body.state else "luz desligada"
+        else:
+            state["rgb_color"] = color
+            d["rgb_color"] = color
+            description = f"LED RGB {color}"
+        d["last_seen"] = now()
         cmd["status"] = "executed"
         cmd["executed_at"] = now()
-        state["events"].appendleft({"time": now(), "text": f"LED {'ligado' if body.state else 'desligado'} pelo {body.origin}"})
+        state["events"].appendleft({"time": now(), "text": f"{description} pelo {body.origin}"})
+
     return {"ok": True, "command": cmd}
 
 @app.post("/api/actuators/led")
 def led(body: LedBody):
     return create_command(CommandBody(command="led", state=body.state, origin="panel"))
+
+@app.post("/api/actuators/rgb")
+def rgb(body: dict):
+    return create_command(CommandBody(command="rgb", color=body.get("color"), origin="panel"))
 
 @app.get("/api/device/commands")
 def device_commands(device_id: str):
@@ -164,6 +194,18 @@ def ack(body: AckBody):
 
 @app.post("/api/events/voice")
 def voice_event(body: VoiceEvent):
+    action = body.action.lower()
+    device = state["devices"].setdefault(body.device_id, {})
+    if body.device_id == active_id():
+        if action in {"rgb_off", "rgb_red", "rgb_green", "rgb_blue"}:
+            state["rgb_color"] = action.removeprefix("rgb_")
+            device["rgb_color"] = state["rgb_color"]
+        elif action == "led_on":
+            state["led"] = True
+            device["led_state"] = True
+        elif action == "led_off":
+            state["led"] = False
+            device["led_state"] = False
     event = {"time": now(), "device_id": body.device_id, "phrase": body.phrase, "action": body.action}
     state["events"].appendleft(event)
     return {"ok": True}
@@ -205,6 +247,8 @@ async def simulator_loop():
                     pressure=round(1012 + random.uniform(-1, 1), 1),
                     button_state=d.get("button_state", False),
                     led_state=state["led"],
+                    rgb_color=state["rgb_color"],
+                    sensor_mode="simulated",
                     rssi=-45
                 )
                 telemetry(payload)
