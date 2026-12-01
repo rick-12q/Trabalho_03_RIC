@@ -5,6 +5,7 @@
 #include "esp_event.h"
 #include "esp_http_client.h"
 #include "esp_log.h"
+#include "esp_random.h"
 #include "esp_mac.h"
 #include "esp_netif.h"
 #include "esp_wifi.h"
@@ -229,13 +230,19 @@ void send_telemetry() {
 
     cJSON_AddStringToObject(root, "device_id", DEVICE_ID);
 
-    // Nenhum sensor ambiental físico foi especificado no hardware.
-    cJSON_AddNullToObject(root, "temperature");
-    cJSON_AddNullToObject(root, "humidity");
-    cJSON_AddNullToObject(root, "pressure");
+    // Valores sintéticos para demonstrar telemetria enquanto não há sensores ambientais físicos.
+    const float temperature = 23.0f + static_cast<float>(esp_random() % 501) / 100.0f;
+    const float humidity = 45.0f + static_cast<float>(esp_random() % 2001) / 100.0f;
+    const float pressure = 1008.0f + static_cast<float>(esp_random() % 1001) / 100.0f;
+
+    cJSON_AddNumberToObject(root, "temperature", temperature);
+    cJSON_AddNumberToObject(root, "humidity", humidity);
+    cJSON_AddNumberToObject(root, "pressure", pressure);
+    cJSON_AddStringToObject(root, "sensor_mode", "simulated");
 
     cJSON_AddBoolToObject(root, "button_state", false);
     cJSON_AddBoolToObject(root, "led_state", devices_ptr->light.is_on());
+    cJSON_AddStringToObject(root, "rgb_color", va::RgbLed::name(devices_ptr->rgb.color()));
 
     wifi_ap_record_t ap_info = {};
 
@@ -293,19 +300,34 @@ void poll_backend_commands() {
         cJSON *id = cJSON_GetObjectItemCaseSensitive(command, "command_id");
         cJSON *name = cJSON_GetObjectItemCaseSensitive(command, "command");
         cJSON *value = cJSON_GetObjectItemCaseSensitive(command, "state");
+        cJSON *color = cJSON_GetObjectItemCaseSensitive(command, "color");
 
         bool ok = false;
 
-        if (cJSON_IsString(id) &&
-            cJSON_IsString(name) &&
-            strcmp(name->valuestring, "led") == 0 &&
+        if (cJSON_IsString(name) && strcmp(name->valuestring, "led") == 0 &&
             cJSON_IsBool(value)) {
-
             devices_ptr->light.set(cJSON_IsTrue(value));
             ok = true;
-
             ESP_LOGI(TAG, "Remote light command executed: %s",
                      devices_ptr->light.is_on() ? "ON" : "OFF");
+        } else if (cJSON_IsString(name) && strcmp(name->valuestring, "rgb") == 0 &&
+                   cJSON_IsString(color)) {
+            using Color = va::RgbLed::Color;
+            const char *requested = color->valuestring;
+            if (strcmp(requested, "off") == 0) {
+                devices_ptr->rgb.set(Color::Off);
+                ok = true;
+            } else if (strcmp(requested, "red") == 0) {
+                devices_ptr->rgb.set(Color::Red);
+                ok = true;
+            } else if (strcmp(requested, "green") == 0) {
+                devices_ptr->rgb.set(Color::Green);
+                ok = true;
+            } else if (strcmp(requested, "blue") == 0) {
+                devices_ptr->rgb.set(Color::Blue);
+                ok = true;
+            }
+            if (ok) ESP_LOGI(TAG, "Remote RGB command executed: %s", requested);
         }
 
         if (cJSON_IsString(id))
@@ -429,6 +451,14 @@ extern "C" void app_main(void) {
         } else if (id == static_cast<int>(Cmd::LightOff)) {
 
             snprintf(event.action, sizeof(event.action), "led_off");
+        } else if (id == static_cast<int>(Cmd::LedOff)) {
+            snprintf(event.action, sizeof(event.action), "rgb_off");
+        } else if (id == static_cast<int>(Cmd::LedRed)) {
+            snprintf(event.action, sizeof(event.action), "rgb_red");
+        } else if (id == static_cast<int>(Cmd::LedGreen)) {
+            snprintf(event.action, sizeof(event.action), "rgb_green");
+        } else if (id == static_cast<int>(Cmd::LedBlue)) {
+            snprintf(event.action, sizeof(event.action), "rgb_blue");
         }
 
         xQueueSend(voice_events, &event, 0);

@@ -33,7 +33,7 @@ function updateHouseSensors(s){
  for(const [id,value] of Object.entries(values)) $(id).textContent=value;
  const active=!!s.online&&hasReading;
  for(const id of ["temperatureSensorDot","humiditySensorDot","pressureSensorDot"]) $(id).classList.toggle("sensor-online",active);
- $("sensorSourceLabel").textContent=s.source==="simulator"?"Origem: ESP32 virtual":"Origem: ESP32-S3 físico";
+ $("sensorSourceLabel").textContent=s.source==="simulator"?"Origem: ESP32 virtual":(s.sensor_mode==="simulated"?"Origem: ESP32-S3 físico · sensores simulados":"Origem: ESP32-S3 físico");
  $("sensorUpdateLabel").textContent=s.last_seen?`Última leitura: ${new Date(s.last_seen).toLocaleTimeString("pt-BR")}`:"Sem leitura recebida";
 }
 async function refresh(){
@@ -51,6 +51,18 @@ async function refresh(){
   $("bulbIcon").style.color=s.led_state?"#e9bd69":"#85949d";
   $("lamp").classList.toggle("on",!!s.led_state); $("lamp").classList.toggle("off",!s.led_state);
   $("windowGlow").style.opacity=s.led_state?".55":".12";
+  const rgbColor=String(s.rgb_color||"off").toLowerCase();
+  const rgbPalette={red:"#ff5555",green:"#52d68a",blue:"#579cff",off:"#85949d"};
+  const rgbHex=rgbColor==="off"?(s.led_state?"#e8c46f":"#85949d"):(rgbPalette[rgbColor]||rgbPalette.off);
+  const lampActive=!!s.led_state||rgbColor!=="off";
+  $("lamp").classList.toggle("on",lampActive); $("lamp").classList.toggle("off",!lampActive);
+  $("windowGlow").style.fill=rgbHex; $("windowGlow").style.opacity=lampActive?".55":".12";
+  const lampParts=$("lamp").querySelectorAll("path,circle");
+  if(lampParts[1])lampParts[1].setAttribute("fill",rgbHex);
+  if(lampParts[2])lampParts[2].setAttribute("fill",rgbHex);
+  $("rgbText").textContent=rgbColor==="off"?"Desligado":({red:"Vermelho",green:"Verde",blue:"Azul"}[rgbColor]||rgbColor);
+  $("bulbIcon").style.boxShadow=rgbColor==="off"?"none":`0 0 18px ${rgbHex}55`;
+  document.querySelectorAll("[data-rgb-color]").forEach(button=>button.classList.toggle("selected",button.dataset.rgbColor===rgbColor));
   $("buttonText").textContent=s.button_state?"Pressionado":"Não pressionado";
   $("buttonChip").textContent=s.button_state?"ATIVO":"INATIVO"; $("buttonChip").classList.toggle("active",!!s.button_state);
   $("simButton").hidden=s.source!=="simulator";
@@ -70,6 +82,10 @@ async function refreshEvents(){
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 $("ledToggle").addEventListener("click",async()=>{try{await post("/api/actuators/led",{state:!currentStatus.led_state});await refresh()}catch(e){alert("Não foi possível enviar o comando: "+e.message)}});
+document.querySelectorAll("[data-rgb-color]").forEach(button=>button.addEventListener("click",async()=>{
+ try{await post("/api/actuators/rgb",{color:button.dataset.rgbColor});await refresh()}
+ catch(e){alert("Não foi possível alterar o LED RGB: "+e.message)}
+}));
 $("simButton").addEventListener("click",async()=>{
  const nextState=!currentStatus.button_state;
  try{await post("/api/simulator/button",{state:nextState});await refresh()}
@@ -123,15 +139,23 @@ async function handleSpeech(text){
  const phrase=text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
  $("transcript").textContent=`Reconhecido: “${text}”`;
  let state=null;
- if(/(ligar|acender|liga).*(luz|led)|(luz|led).*(ligar|acender)/.test(phrase))state=true;
- if(/(desligar|apagar|desliga).*(luz|led)|(luz|led).*(desligar|apagar)/.test(phrase))state=false;
- const action=state===true?"led_on":state===false?"led_off":"recognized";
+ let color=null;
+ if(/(led|luz).*(vermelh[oa])|(vermelh[oa]).*(led|luz)/.test(phrase))color="red";
+ else if(/(led|luz).*(verde)|(verde).*(led|luz)/.test(phrase))color="green";
+ else if(/(led|luz).*(azul)|(azul).*(led|luz)/.test(phrase))color="blue";
+ else if(/(desligar|apagar|desliga).*(led rgb|led)|(led rgb|led).*(desligar|apagar)/.test(phrase))color="off";
+ if(color===null){
+  if(/(ligar|acender|liga).*(luz)|(luz).*(ligar|acender)/.test(phrase))state=true;
+  if(/(desligar|apagar|desliga).*(luz)|(luz).*(desligar|apagar)/.test(phrase))state=false;
+ }
+ const action=color!==null?`rgb_${color}`:state===true?"led_on":state===false?"led_off":"recognized";
  try{
-  await post("/api/events/voice",{device_id:currentStatus.device_id||"esp32-simulator-001",phrase:text,action});
-  if(state!==null) await post("/api/commands",{command:"led",state,origin:"browser-voice"});
+  await post("/api/events/voice",{device_id:currentStatus.device_id||"esp32-simulator-001",phrase:text,action,origin:"browser"});
+  if(color!==null)await post("/api/commands",{command:"rgb",color,origin:"browser-voice"});
+  else if(state!==null)await post("/api/commands",{command:"led",state,origin:"browser-voice"});
   await refresh();
  }catch(e){
-  $("micHint").textContent="Falha ao enviar o comando ao backend: "+e.message;
+  $("micHint").textContent="Falha ao enviar o comando ao dispositivo: "+e.message;
   console.error(e);
  }
 }
