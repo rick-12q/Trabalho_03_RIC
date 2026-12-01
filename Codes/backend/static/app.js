@@ -47,25 +47,44 @@ async function refresh(){
     sourceInitialized = true;
   } $("deviceName").textContent=s.device_id;
   $("deviceDetail").textContent=s.source==="simulator"?"Simulador local":"ESP32-S3 físico";
-  $("ledToggle").classList.toggle("on",!!s.led_state); $("ledText").textContent=s.led_state?"Ligada":"Desligada";
   const rgbColor=String(s.rgb_color||"off").toLowerCase();
   const selectedColor=String(s.rgb_selected_color||(rgbColor!=="off"?rgbColor:"blue")).toLowerCase();
   const rgbMode=String(s.rgb_mode||(rgbColor==="off"?"off":"solid")).toLowerCase();
   const rgbPalette={red:"#ff5555",green:"#52d68a",blue:"#579cff",off:"#85949d"};
-  const rgbHex=rgbPalette[rgbColor]||rgbPalette[selectedColor]||rgbPalette.off;
-  const lampActive=!!s.led_state;
+  const colorNames={red:"Vermelho",green:"Verde",blue:"Azul"};
+  const lampActive=!!s.led_state||rgbMode==="dance";
+  const displayColor=rgbColor!=="off"?rgbColor:selectedColor;
+  const rgbHex=rgbPalette[displayColor]||rgbPalette.off;
+
+  // O controle, o texto e a ilustração usam o mesmo estado/cor reportado pela placa.
+  $("ledToggle").classList.toggle("on",lampActive);
+  $("ledToggle").setAttribute("aria-pressed",String(lampActive));
+  $("ledText").textContent=lampActive
+    ? "Ligada · "+(colorNames[displayColor]||displayColor)
+    : "Desligada";
+
   $("bulbIcon").style.color=lampActive?rgbHex:"#85949d";
-  $("lamp").classList.toggle("on",lampActive); $("lamp").classList.toggle("off",!lampActive);
+  $("lamp").classList.toggle("on",lampActive);
+  $("lamp").classList.toggle("off",!lampActive);
   $("lamp").classList.toggle("dancing",rgbMode==="dance");
   $("windowGlow").classList.toggle("dancing",rgbMode==="dance");
-  $("windowGlow").style.fill=rgbHex; $("windowGlow").style.opacity=lampActive?".55":".12";
+  $("windowGlow").style.fill=rgbHex;
+  $("windowGlow").style.opacity=lampActive?".55":".12";
+
   const lampParts=$("lamp").querySelectorAll("path,circle");
   if(lampParts[1])lampParts[1].setAttribute("fill",rgbHex);
   if(lampParts[2])lampParts[2].setAttribute("fill",rgbHex);
-  const colorNames={red:"Vermelho",green:"Verde",blue:"Azul"};
-  $("rgbText").textContent=rgbMode==="dance"?"Dança RGB":(rgbColor==="off"?"Desligado · "+(colorNames[selectedColor]||selectedColor)+" configurado":(colorNames[rgbColor]||rgbColor));
+
+  $("rgbText").textContent=rgbMode==="dance"
+    ? "Dança RGB"
+    : (rgbColor==="off"
+      ? "Desligado · "+(colorNames[selectedColor]||selectedColor)+" configurado"
+      : (colorNames[rgbColor]||rgbColor)+" · Ligado");
   $("bulbIcon").style.boxShadow=lampActive?"0 0 18px "+rgbHex+"77":"none";
-  document.querySelectorAll("[data-rgb-color]").forEach(button=>button.classList.toggle("selected",button.dataset.rgbColor===selectedColor));
+  document.querySelectorAll("[data-rgb-color]").forEach(button=>{
+    button.classList.toggle("selected",button.dataset.rgbColor===selectedColor);
+    button.setAttribute("aria-pressed",String(button.dataset.rgbColor===selectedColor));
+  });
   $("buttonText").textContent=s.button_state?"Pressionado":"Não pressionado";
   $("buttonChip").textContent=s.button_state?"ATIVO":"INATIVO"; $("buttonChip").classList.toggle("active",!!s.button_state);
   $("simButton").hidden=s.source!=="simulator";
@@ -158,7 +177,7 @@ async function handleSpeech(text){
   if(command==="dance")await post("/api/commands",{command:"dance",origin:"browser-voice"});
   else if(command==="rgb")await post("/api/commands",{command:"rgb",color,origin:"browser-voice"});
   else if(command==="led")await post("/api/commands",{command:"led",state,origin:"browser-voice"});
-  else $("micHint").textContent="Comando não reconhecido. Diga: Led blue on, Led green on, Led red on, Led off ou Led dance.";
+  else $("micHint").textContent="Comando não reconhecido. Diga exatamente: Led blue on, Led green on, Led red on, Led off ou Led dance.";
   await refresh();
  }catch(e){
   $("micHint").textContent="Falha ao enviar o comando ao dispositivo: "+e.message;
