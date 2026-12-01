@@ -29,6 +29,7 @@ constexpr Phrase kPhrases[] = {
 };
 va::RgbLed::Color selected_color = va::RgbLed::Color::Blue;
 volatile bool dancing = false;
+volatile bool rgb_enabled = false;
 TaskHandle_t dance_handle = nullptr;
 
 void dance_task(void *arg) {
@@ -44,6 +45,7 @@ void dance_task(void *arg) {
         index = (index + 1) % 3;
         vTaskDelay(pdMS_TO_TICKS(250));
     }
+    dev->rgb.set(rgb_enabled ? selected_color : va::RgbLed::Color::Off);
     dance_handle = nullptr;
     vTaskDelete(nullptr);
 }
@@ -55,6 +57,7 @@ void register_commands(va::VoiceEngine &engine) {
 }
 
 void set_rgb_enabled(Devices &dev, bool enabled) {
+    rgb_enabled = enabled;
     dancing = false;
     dev.rgb.set(enabled ? selected_color : va::RgbLed::Color::Off);
     ESP_LOGI(TAG, "RGB %s (%s)", enabled ? "ON" : "OFF",
@@ -67,12 +70,14 @@ void set_rgb_color(Devices &dev, va::RgbLed::Color color) {
         return;
     }
     dancing = false;
+    rgb_enabled = true;
     selected_color = color;
     dev.rgb.set(selected_color);
     ESP_LOGI(TAG, "RGB color -> %s", va::RgbLed::name(color));
 }
 
 void start_rgb_dance(Devices &dev) {
+    rgb_enabled = true;
     if (dancing) return;
     dancing = true;
     if (xTaskCreate(dance_task, "rgb_dance", 2048, &dev, 3, &dance_handle) != pdPASS) {
