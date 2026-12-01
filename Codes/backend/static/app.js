@@ -48,21 +48,24 @@ async function refresh(){
   } $("deviceName").textContent=s.device_id;
   $("deviceDetail").textContent=s.source==="simulator"?"Simulador local":"ESP32-S3 físico";
   $("ledToggle").classList.toggle("on",!!s.led_state); $("ledText").textContent=s.led_state?"Ligada":"Desligada";
-  $("bulbIcon").style.color=s.led_state?"#e9bd69":"#85949d";
-  $("lamp").classList.toggle("on",!!s.led_state); $("lamp").classList.toggle("off",!s.led_state);
-  $("windowGlow").style.opacity=s.led_state?".55":".12";
   const rgbColor=String(s.rgb_color||"off").toLowerCase();
+  const selectedColor=String(s.rgb_selected_color||(rgbColor!=="off"?rgbColor:"blue")).toLowerCase();
+  const rgbMode=String(s.rgb_mode||(rgbColor==="off"?"off":"solid")).toLowerCase();
   const rgbPalette={red:"#ff5555",green:"#52d68a",blue:"#579cff",off:"#85949d"};
-  const rgbHex=rgbColor==="off"?(s.led_state?"#e8c46f":"#85949d"):(rgbPalette[rgbColor]||rgbPalette.off);
-  const lampActive=!!s.led_state||rgbColor!=="off";
+  const rgbHex=rgbPalette[rgbColor]||rgbPalette[selectedColor]||rgbPalette.off;
+  const lampActive=!!s.led_state;
+  $("bulbIcon").style.color=lampActive?rgbHex:"#85949d";
   $("lamp").classList.toggle("on",lampActive); $("lamp").classList.toggle("off",!lampActive);
+  $("lamp").classList.toggle("dancing",rgbMode==="dance");
+  $("windowGlow").classList.toggle("dancing",rgbMode==="dance");
   $("windowGlow").style.fill=rgbHex; $("windowGlow").style.opacity=lampActive?".55":".12";
   const lampParts=$("lamp").querySelectorAll("path,circle");
   if(lampParts[1])lampParts[1].setAttribute("fill",rgbHex);
   if(lampParts[2])lampParts[2].setAttribute("fill",rgbHex);
-  $("rgbText").textContent=rgbColor==="off"?"Desligado":({red:"Vermelho",green:"Verde",blue:"Azul"}[rgbColor]||rgbColor);
-  $("bulbIcon").style.boxShadow=rgbColor==="off"?"none":`0 0 18px ${rgbHex}55`;
-  document.querySelectorAll("[data-rgb-color]").forEach(button=>button.classList.toggle("selected",button.dataset.rgbColor===rgbColor));
+  const colorNames={red:"Vermelho",green:"Verde",blue:"Azul"};
+  $("rgbText").textContent=rgbMode==="dance"?"Dança RGB":(rgbColor==="off"?"Desligado · "+(colorNames[selectedColor]||selectedColor)+" configurado":(colorNames[rgbColor]||rgbColor));
+  $("bulbIcon").style.boxShadow=lampActive?"0 0 18px "+rgbHex+"77":"none";
+  document.querySelectorAll("[data-rgb-color]").forEach(button=>button.classList.toggle("selected",button.dataset.rgbColor===selectedColor));
   $("buttonText").textContent=s.button_state?"Pressionado":"Não pressionado";
   $("buttonChip").textContent=s.button_state?"ATIVO":"INATIVO"; $("buttonChip").classList.toggle("active",!!s.button_state);
   $("simButton").hidden=s.source!=="simulator";
@@ -136,23 +139,26 @@ function setupLinks(){
 }
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 async function handleSpeech(text){
- const phrase=text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
- $("transcript").textContent=`Reconhecido: “${text}”`;
- let state=null;
- let color=null;
- if(/(led|luz).*(vermelh[oa])|(vermelh[oa]).*(led|luz)/.test(phrase))color="red";
- else if(/(led|luz).*(verde)|(verde).*(led|luz)/.test(phrase))color="green";
- else if(/(led|luz).*(azul)|(azul).*(led|luz)/.test(phrase))color="blue";
- else if(/(desligar|apagar|desliga).*(led rgb|led)|(led rgb|led).*(desligar|apagar)/.test(phrase))color="off";
- if(color===null){
-  if(/(ligar|acender|liga).*(luz)|(luz).*(ligar|acender)/.test(phrase))state=true;
-  if(/(desligar|apagar|desliga).*(luz)|(luz).*(desligar|apagar)/.test(phrase))state=false;
+ const phrase=text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.,!?]/g," ").replace(/\s+/g," ").trim();
+ $("transcript").textContent="Reconhecido: “"+text+"”";
+ let command=null, state=null, color=null;
+ if(/\bled\s+dance\b/.test(phrase)||/\bdance\s+led\b/.test(phrase))command="dance";
+ else {
+  const colorMatch=phrase.match(/\bled\s+(red|green|blue)\s+on\b/)||phrase.match(/\b(red|green|blue)\s+led\s+on\b/);
+  if(colorMatch){command="rgb";color=colorMatch[1]||colorMatch[2];}
+  else if(/\bled\s+off\b/.test(phrase)||/\b(turn|switch)\s+off\s+the?\s*led\b/.test(phrase)||/\b(apagar|desligar)\s+(o\s+)?led\b/.test(phrase)){command="led";state=false;}
+  else if(/\bled\s+on\b/.test(phrase)||/\b(turn|switch)\s+on\s+the?\s*led\b/.test(phrase)||/\b(ligar|acender)\s+(o\s+)?led\b/.test(phrase)){command="led";state=true;}
+  else if(/\b(ligar|acender)\s+(a\s+)?luz\b/.test(phrase)){command="led";state=true;}
+  else if(/\b(desligar|apagar)\s+(a\s+)?luz\b/.test(phrase)){command="led";state=false;}
+  else if(/\bled\s+(red|green|blue)\b/.test(phrase)){command="rgb";color=phrase.match(/\bled\s+(red|green|blue)\b/)[1];}
  }
- const action=color!==null?`rgb_${color}`:state===true?"led_on":state===false?"led_off":"recognized";
+ const action=command==="dance"?"rgb_dance":command==="rgb"?"rgb_"+color:command==="led"?(state?"led_on":"led_off"):"recognized";
  try{
   await post("/api/events/voice",{device_id:currentStatus.device_id||"esp32-simulator-001",phrase:text,action,origin:"browser"});
-  if(color!==null)await post("/api/commands",{command:"rgb",color,origin:"browser-voice"});
-  else if(state!==null)await post("/api/commands",{command:"led",state,origin:"browser-voice"});
+  if(command==="dance")await post("/api/commands",{command:"dance",origin:"browser-voice"});
+  else if(command==="rgb")await post("/api/commands",{command:"rgb",color,origin:"browser-voice"});
+  else if(command==="led")await post("/api/commands",{command:"led",state,origin:"browser-voice"});
+  else $("micHint").textContent="Comando não reconhecido. Diga: Led blue on, Led green on, Led red on, Led off ou Led dance.";
   await refresh();
  }catch(e){
   $("micHint").textContent="Falha ao enviar o comando ao dispositivo: "+e.message;
@@ -161,8 +167,8 @@ async function handleSpeech(text){
 }
 $("startVoice").onclick=()=>{
  if(!SpeechRecognition){$("micHint").textContent="Este navegador não oferece Web Speech API. Use Chrome/Edge e localhost ou HTTPS.";return}
- if(!voiceRecognition){voiceRecognition=new SpeechRecognition();voiceRecognition.lang="pt-BR";voiceRecognition.continuous=true;voiceRecognition.interimResults=false;voiceRecognition.onresult=e=>{const t=e.results[e.results.length-1][0].transcript;handleSpeech(t)};voiceRecognition.onerror=e=>$("micHint").textContent=`Erro: ${e.error}`;voiceRecognition.onend=()=>{$("micStatus").textContent="Microfone desligado";$("micButton").classList.remove("listening")}}
- voiceRecognition.start();$("micStatus").textContent="Ouvindo…";$("micHint").textContent="Diga: ligar luz ou desligar luz";$("micButton").classList.add("listening");
+ if(!voiceRecognition){voiceRecognition=new SpeechRecognition();voiceRecognition.lang="en-US";voiceRecognition.continuous=true;voiceRecognition.interimResults=false;voiceRecognition.onresult=e=>{const t=e.results[e.results.length-1][0].transcript;handleSpeech(t)};voiceRecognition.onerror=e=>$("micHint").textContent=`Erro: ${e.error}`;voiceRecognition.onend=()=>{$("micStatus").textContent="Microfone desligado";$("micButton").classList.remove("listening")}}
+ voiceRecognition.start();$("micStatus").textContent="Ouvindo…";$("micHint").textContent="Say: Led blue on, Led green on, Led red on, Led off or Led dance.";$("micButton").classList.add("listening");
 };
 $("stopVoice").onclick=()=>{if(voiceRecognition)voiceRecognition.stop();$("micStatus").textContent="Microfone desligado";$("micButton").classList.remove("listening")};
 $("clock").textContent=new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"short",year:"numeric"});
