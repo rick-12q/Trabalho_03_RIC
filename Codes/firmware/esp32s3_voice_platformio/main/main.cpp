@@ -241,8 +241,11 @@ void send_telemetry() {
     cJSON_AddStringToObject(root, "sensor_mode", "simulated");
 
     cJSON_AddBoolToObject(root, "button_state", false);
-    cJSON_AddBoolToObject(root, "led_state", devices_ptr->light.is_on());
+    cJSON_AddBoolToObject(root, "led_state", devices_ptr->rgb.color() != va::RgbLed::Color::Off || rgb_dance_active());
     cJSON_AddStringToObject(root, "rgb_color", va::RgbLed::name(devices_ptr->rgb.color()));
+    cJSON_AddStringToObject(root, "rgb_selected_color", va::RgbLed::name(selected_rgb_color()));
+    cJSON_AddStringToObject(root, "rgb_mode", rgb_dance_active() ? "dance" :
+                            (devices_ptr->rgb.color() == va::RgbLed::Color::Off ? "off" : "solid"));
 
     wifi_ap_record_t ap_info = {};
 
@@ -306,25 +309,28 @@ void poll_backend_commands() {
 
         if (cJSON_IsString(name) && strcmp(name->valuestring, "led") == 0 &&
             cJSON_IsBool(value)) {
-            devices_ptr->light.set(cJSON_IsTrue(value));
+            set_rgb_enabled(*devices_ptr, cJSON_IsTrue(value));
             ok = true;
-            ESP_LOGI(TAG, "Remote light command executed: %s",
-                     devices_ptr->light.is_on() ? "ON" : "OFF");
+            ESP_LOGI(TAG, "Remote RGB light command executed: %s",
+                     cJSON_IsTrue(value) ? "ON" : "OFF");
+        } else if (cJSON_IsString(name) && strcmp(name->valuestring, "dance") == 0) {
+            start_rgb_dance(*devices_ptr);
+            ok = true;
         } else if (cJSON_IsString(name) && strcmp(name->valuestring, "rgb") == 0 &&
                    cJSON_IsString(color)) {
             using Color = va::RgbLed::Color;
             const char *requested = color->valuestring;
             if (strcmp(requested, "off") == 0) {
-                devices_ptr->rgb.set(Color::Off);
+                set_rgb_enabled(*devices_ptr, false);
                 ok = true;
             } else if (strcmp(requested, "red") == 0) {
-                devices_ptr->rgb.set(Color::Red);
+                set_rgb_color(*devices_ptr, Color::Red);
                 ok = true;
             } else if (strcmp(requested, "green") == 0) {
-                devices_ptr->rgb.set(Color::Green);
+                set_rgb_color(*devices_ptr, Color::Green);
                 ok = true;
             } else if (strcmp(requested, "blue") == 0) {
-                devices_ptr->rgb.set(Color::Blue);
+                set_rgb_color(*devices_ptr, Color::Blue);
                 ok = true;
             }
             if (ok) ESP_LOGI(TAG, "Remote RGB command executed: %s", requested);
@@ -444,10 +450,8 @@ extern "C" void app_main(void) {
 
         if (id == static_cast<int>(Cmd::LightOn) ||
             id == static_cast<int>(Cmd::LightToggle)) {
-
             snprintf(event.action, sizeof(event.action), "%s",
-                     devices_ptr->light.is_on() ? "led_on" : "led_off");
-
+                     devices_ptr->rgb.color() != va::RgbLed::Color::Off ? "led_on" : "led_off");
         } else if (id == static_cast<int>(Cmd::LightOff)) {
 
             snprintf(event.action, sizeof(event.action), "led_off");
@@ -459,6 +463,8 @@ extern "C" void app_main(void) {
             snprintf(event.action, sizeof(event.action), "rgb_green");
         } else if (id == static_cast<int>(Cmd::LedBlue)) {
             snprintf(event.action, sizeof(event.action), "rgb_blue");
+        } else if (id == static_cast<int>(Cmd::LedDance)) {
+            snprintf(event.action, sizeof(event.action), "rgb_dance");
         }
 
         xQueueSend(voice_events, &event, 0);

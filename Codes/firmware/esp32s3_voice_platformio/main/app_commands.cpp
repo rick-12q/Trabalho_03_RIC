@@ -1,6 +1,8 @@
 #include "app_commands.hpp"
 #include <ctime>
 #include "esp_log.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 
 namespace {
 constexpr const char *TAG = "cmd";
@@ -17,16 +19,35 @@ constexpr Phrase kPhrases[] = {
     {Cmd::LedOff, "led off"},
     {Cmd::LedOff, "l e d off"},
     {Cmd::LedOff, "turn off the led"},
+    {Cmd::LedRed, "led red on"},
     {Cmd::LedRed, "led red"},
-    {Cmd::LedRed, "l e d red"},
+    {Cmd::LedGreen, "led green on"},
     {Cmd::LedGreen, "led green"},
-    {Cmd::LedGreen, "l e d green"},
+    {Cmd::LedBlue, "led blue on"},
     {Cmd::LedBlue, "led blue"},
-    {Cmd::LedBlue, "l e d blue"}
+    {Cmd::LedDance, "led dance"}
 };
-void set_rgb(va::RgbLed &rgb, va::RgbLed::Color color) {
-    rgb.set(color);
-    ESP_LOGI(TAG, "RGB -> %s", va::RgbLed::name(color));
+va::RgbLed::Color selected_color = va::RgbLed::Color::Blue;
+volatile bool dancing = false;
+volatile bool rgb_enabled = false;
+TaskHandle_t dance_handle = nullptr;
+
+void dance_task(void *arg) {
+    auto *dev = static_cast<Devices *>(arg);
+    constexpr va::RgbLed::Color colors[] = {
+        va::RgbLed::Color::Red,
+        va::RgbLed::Color::Green,
+        va::RgbLed::Color::Blue
+    };
+    size_t index = 0;
+    while (dancing) {
+        if (dancing) dev->rgb.set(colors[index]);
+        index = (index + 1) % 3;
+        vTaskDelay(pdMS_TO_TICKS(250));
+    }
+    dev->rgb.set(rgb_enabled ? selected_color : va::RgbLed::Color::Off);
+    dance_handle = nullptr;
+    vTaskDelete(nullptr);
 }
 }
 
@@ -35,12 +56,56 @@ void register_commands(va::VoiceEngine &engine) {
         engine.add_command(static_cast<int>(phrase.id), phrase.text);
 }
 
+void set_rgb_enabled(Devices &dev, bool enabled) {
+    rgb_enabled = enabled;
+    dancing = false;
+    dev.rgb.set(enabled ? selected_color : va::RgbLed::Color::Off);
+    ESP_LOGI(TAG, "RGB %s (%s)", enabled ? "ON" : "OFF",
+             va::RgbLed::name(dev.rgb.color()));
+}
+
+void set_rgb_color(Devices &dev, va::RgbLed::Color color) {
+    if (color == va::RgbLed::Color::Off) {
+        set_rgb_enabled(dev, false);
+        return;
+    }
+    dancing = false;
+    rgb_enabled = true;
+    selected_color = color;
+    dev.rgb.set(selected_color);
+    ESP_LOGI(TAG, "RGB color -> %s", va::RgbLed::name(color));
+}
+
+void start_rgb_dance(Devices &dev) {
+    rgb_enabled = true;
+    if (dance_handle != nullptr) {
+        dancing = true;
+        return;
+    }
+    dancing = true;
+    if (xTaskCreate(dance_task, "rgb_dance", 3072, &dev, 3, &dance_handle) != pdPASS) {
+        dancing = false;
+        dev.rgb.set(selected_color);
+        ESP_LOGE(TAG, "Could not start RGB dance task");
+    } else {
+        ESP_LOGI(TAG, "RGB dance started");
+    }
+}
+
+va::RgbLed::Color selected_rgb_color() {
+    return selected_color;
+}
+
+bool rgb_dance_active() {
+    return dancing;
+}
+
 void handle_command(Devices &dev, Cmd cmd) {
     using Color = va::RgbLed::Color;
     switch (cmd) {
-    case Cmd::LightOn: dev.light.set(true); ESP_LOGI(TAG, "light ON"); break;
-    case Cmd::LightOff: dev.light.set(false); ESP_LOGI(TAG, "light OFF"); break;
-    case Cmd::LightToggle: dev.light.toggle(); ESP_LOGI(TAG, "light %s", dev.light.is_on() ? "ON" : "OFF"); break;
+    case Cmd::LightOn: set_rgb_enabled(dev, true); break;
+    case Cmd::LightOff: set_rgb_enabled(dev, false); break;
+    case Cmd::LightToggle: set_rgb_enabled(dev, dev.rgb.color() == Color::Off); break;
     case Cmd::WhatTime: {
         std::time_t now = std::time(nullptr);
         std::tm t{};
@@ -49,10 +114,11 @@ void handle_command(Devices &dev, Cmd cmd) {
         break;
     }
     case Cmd::Stop: ESP_LOGI(TAG, "stop"); break;
-    case Cmd::LedOff: set_rgb(dev.rgb, Color::Off); break;
-    case Cmd::LedRed: set_rgb(dev.rgb, Color::Red); break;
-    case Cmd::LedGreen: set_rgb(dev.rgb, Color::Green); break;
-    case Cmd::LedBlue: set_rgb(dev.rgb, Color::Blue); break;
+    case Cmd::LedOff: set_rgb_enabled(dev, false); break;
+    case Cmd::LedRed: set_rgb_color(dev, Color::Red); break;
+    case Cmd::LedGreen: set_rgb_color(dev, Color::Green); break;
+    case Cmd::LedBlue: set_rgb_color(dev, Color::Blue); break;
+    case Cmd::LedDance: start_rgb_dance(dev); break;
     default: ESP_LOGW(TAG, "unknown command %d", static_cast<int>(cmd)); break;
     }
 }

@@ -22,6 +22,8 @@ state = {
     "devices": {},
     "led": False,
     "rgb_color": "off",
+    "rgb_selected_color": "blue",
+    "rgb_mode": "off",
     "button_state": False,
     "commands": deque(maxlen=100),
     "history": deque(maxlen=500),
@@ -56,6 +58,8 @@ class Telemetry(BaseModel):
     button_state: bool = False
     led_state: bool | None = None
     rgb_color: str | None = None
+    rgb_selected_color: str | None = None
+    rgb_mode: str = "solid"
     sensor_mode: str = "physical"
     rssi: int | None = None
 
@@ -94,12 +98,17 @@ def health():
 def status():
     did = active_id()
     d = state["devices"].get(did, {})
+    rgb_color = state["rgb_color"] if state["source"] == "simulator" else d.get("rgb_color", "off")
+    selected_color = state["rgb_selected_color"] if state["source"] == "simulator" else d.get("rgb_selected_color", "blue")
+    rgb_mode = state["rgb_mode"] if state["source"] == "simulator" else d.get("rgb_mode", "off")
     return {
         "source": state["source"], "device_id": did,
         "online": device_online(did) and (state["source"] != "simulator" or state["simulator_running"]),
         "last_seen": d.get("last_seen"),
-        "led_state": state["led"] if state["source"] == "simulator" else d.get("led_state", state["led"]),
-        "rgb_color": state["rgb_color"] if state["source"] == "simulator" else d.get("rgb_color", "off"),
+        "led_state": rgb_color != "off" or rgb_mode == "dance",
+        "rgb_color": rgb_color,
+        "rgb_selected_color": selected_color,
+        "rgb_mode": rgb_mode,
         "sensor_mode": d.get("sensor_mode", "simulated" if state["source"] == "simulator" else "unknown"),
         "button_state": d.get("button_state", False),
         "simulator_running": state["simulator_running"],
@@ -124,6 +133,9 @@ def telemetry(body: Telemetry):
             state["led"] = body.led_state
         if body.rgb_color is not None:
             state["rgb_color"] = body.rgb_color.lower()
+        if body.rgb_selected_color is not None:
+            state["rgb_selected_color"] = body.rgb_selected_color.lower()
+        state["rgb_mode"] = body.rgb_mode.lower()
     state["history"].append({"timestamp": now(), **payload})
     return {"ok": True}
 
@@ -143,7 +155,7 @@ def create_command(body: CommandBody):
     elif body.command == "rgb":
         if not body.color or body.color.lower() not in {"off", "red", "green", "blue"}:
             raise HTTPException(400, "A cor RGB deve ser off, red, green ou blue")
-    else:
+    elif body.command != "dance":
         raise HTTPException(400, "Comando não suportado")
 
     color = body.color.lower() if body.color else None
@@ -157,13 +169,28 @@ def create_command(body: CommandBody):
     if state["source"] == "simulator":
         d = state["devices"].setdefault(SIM_ID, {})
         if body.command == "led":
-            state["led"] = bool(body.state)
-            d["led_state"] = bool(body.state)
-            description = "luz ligada" if body.state else "luz desligada"
-        else:
+            if body.state:
+                state["rgb_color"] = state["rgb_selected_color"]
+                description = f"LED RGB ligado ({state['rgb_selected_color']})"
+            else:
+                state["rgb_color"] = "off"
+                description = "LED RGB desligado"
+            state["rgb_mode"] = "solid" if body.state else "off"
+        elif body.command == "rgb":
+            if color != "off":
+                state["rgb_selected_color"] = color
             state["rgb_color"] = color
-            d["rgb_color"] = color
+            state["rgb_mode"] = "solid" if color != "off" else "off"
             description = f"LED RGB {color}"
+        else:
+            state["rgb_mode"] = "dance"
+            state["rgb_color"] = state["rgb_selected_color"]
+            description = "LED dance"
+        d["rgb_color"] = state["rgb_color"]
+        d["rgb_selected_color"] = state["rgb_selected_color"]
+        d["rgb_mode"] = state["rgb_mode"]
+        state["led"] = state["rgb_color"] != "off" or state["rgb_mode"] == "dance"
+        d["led_state"] = state["led"]
         d["last_seen"] = now()
         cmd["status"] = "executed"
         cmd["executed_at"] = now()
@@ -199,14 +226,27 @@ def voice_event(body: VoiceEvent):
     device = state["devices"].setdefault(body.device_id, {})
     if body.origin == "device" and body.device_id == active_id():
         if action in {"rgb_off", "rgb_red", "rgb_green", "rgb_blue"}:
-            state["rgb_color"] = action.removeprefix("rgb_")
+            selected = action.removeprefix("rgb_")
+            if selected != "off":
+                state["rgb_selected_color"] = selected
+                device["rgb_selected_color"] = selected
+            state["rgb_color"] = selected
+            state["rgb_mode"] = "off" if selected == "off" else "solid"
             device["rgb_color"] = state["rgb_color"]
+            device["rgb_mode"] = state["rgb_mode"]
+        elif action == "rgb_dance":
+            state["rgb_mode"] = "dance"
+            device["rgb_mode"] = "dance"
         elif action == "led_on":
-            state["led"] = True
-            device["led_state"] = True
+            state["rgb_color"] = state["rgb_selected_color"]
+            state["rgb_mode"] = "solid"
+            device["rgb_color"] = state["rgb_color"]
+            device["rgb_mode"] = "solid"
         elif action == "led_off":
-            state["led"] = False
-            device["led_state"] = False
+            state["rgb_color"] = "off"
+            state["rgb_mode"] = "off"
+            device["rgb_color"] = "off"
+            device["rgb_mode"] = "off"
     event = {"time": now(), "device_id": body.device_id, "phrase": body.phrase, "action": body.action}
     state["events"].appendleft(event)
     return {"ok": True}
@@ -247,8 +287,10 @@ async def simulator_loop():
                     humidity=round(52 + random.uniform(-2, 2), 1),
                     pressure=round(1012 + random.uniform(-1, 1), 1),
                     button_state=d.get("button_state", False),
-                    led_state=state["led"],
+                    led_state=state["rgb_color"] != "off" or state["rgb_mode"] == "dance",
                     rgb_color=state["rgb_color"],
+                    rgb_selected_color=state["rgb_selected_color"],
+                    rgb_mode=state["rgb_mode"],
                     sensor_mode="simulated",
                     rssi=-45
                 )
