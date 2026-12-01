@@ -98,14 +98,25 @@ def health():
 def status():
     did = active_id()
     d = state["devices"].get(did, {})
-    rgb_color = state["rgb_color"] if state["source"] == "simulator" else d.get("rgb_color", "off")
-    selected_color = state["rgb_selected_color"] if state["source"] == "simulator" else d.get("rgb_selected_color", "blue")
-    rgb_mode = state["rgb_mode"] if state["source"] == "simulator" else d.get("rgb_mode", "off")
+
+    # A telemetria do dispositivo ativo é a fonte principal da interface.
+    # O estado global é usado como fallback para o simulador e para eventos recentes.
+    fallback_color = state["rgb_color"] if state["source"] == "simulator" else "off"
+    fallback_selected = state["rgb_selected_color"] if state["source"] == "simulator" else "blue"
+    fallback_mode = state["rgb_mode"] if state["source"] == "simulator" else "off"
+
+    rgb_color = str(d.get("rgb_color", fallback_color) or "off").lower()
+    selected_color = str(d.get("rgb_selected_color", fallback_selected) or "blue").lower()
+    rgb_mode = str(d.get("rgb_mode", fallback_mode) or "off").lower()
+    led_state = bool(d.get("led_state", rgb_color != "off" or rgb_mode == "dance"))
+    if rgb_mode == "dance":
+        led_state = True
+
     return {
         "source": state["source"], "device_id": did,
         "online": device_online(did) and (state["source"] != "simulator" or state["simulator_running"]),
         "last_seen": d.get("last_seen"),
-        "led_state": rgb_color != "off" or rgb_mode == "dance",
+        "led_state": led_state,
         "rgb_color": rgb_color,
         "rgb_selected_color": selected_color,
         "rgb_mode": rgb_mode,
@@ -224,6 +235,10 @@ def ack(body: AckBody):
 def voice_event(body: VoiceEvent):
     action = body.action.lower()
     device = state["devices"].setdefault(body.device_id, {})
+
+    # Eventos do microfone embarcado já representam uma ação executada na placa.
+    # Atualizar também led_state mantém a lâmpada da casa e o indicador RGB alinhados
+    # mesmo antes da próxima telemetria periódica.
     if body.origin == "device" and body.device_id == active_id():
         if action in {"rgb_off", "rgb_red", "rgb_green", "rgb_blue"}:
             selected = action.removeprefix("rgb_")
@@ -232,21 +247,39 @@ def voice_event(body: VoiceEvent):
                 device["rgb_selected_color"] = selected
             state["rgb_color"] = selected
             state["rgb_mode"] = "off" if selected == "off" else "solid"
-            device["rgb_color"] = state["rgb_color"]
+            state["led"] = selected != "off"
+            device["rgb_color"] = selected
             device["rgb_mode"] = state["rgb_mode"]
+            device["led_state"] = state["led"]
+
         elif action == "rgb_dance":
+            current_color = device.get("rgb_color", state["rgb_color"])
+            state["rgb_color"] = current_color
             state["rgb_mode"] = "dance"
+            state["led"] = True
+            device["rgb_color"] = current_color
             device["rgb_mode"] = "dance"
+            device["led_state"] = True
+
         elif action == "led_on":
-            state["rgb_color"] = state["rgb_selected_color"]
+            selected = device.get("rgb_selected_color", state["rgb_selected_color"])
+            state["rgb_selected_color"] = selected
+            state["rgb_color"] = selected
             state["rgb_mode"] = "solid"
-            device["rgb_color"] = state["rgb_color"]
+            state["led"] = True
+            device["rgb_selected_color"] = selected
+            device["rgb_color"] = selected
             device["rgb_mode"] = "solid"
+            device["led_state"] = True
+
         elif action == "led_off":
             state["rgb_color"] = "off"
             state["rgb_mode"] = "off"
+            state["led"] = False
             device["rgb_color"] = "off"
             device["rgb_mode"] = "off"
+            device["led_state"] = False
+
     event = {"time": now(), "device_id": body.device_id, "phrase": body.phrase, "action": body.action}
     state["events"].appendleft(event)
     return {"ok": True}
