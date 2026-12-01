@@ -50,9 +50,13 @@ Diga `Hi ESP` e depois:
 - `turn on the light`
 - `turn off the light`
 - `toggle the light`
-- `led red`, `led green`, `led blue`, `led off`
+- `Led blue on`, `Led green on`, `Led red on`, `Led off`, `Led dance`
 - `what time is it`
 - `stop`
+
+## Controle RGB
+
+Os botões de cor do painel enviam a cor escolhida ao ESP32-S3 e acendem o LED RGB onboard. O controle **Luz interna** liga/desliga esse mesmo LED, preservando a última cor selecionada. A ilustração da casa acompanha a cor e o estado reportados pela placa. `Led dance` alterna vermelho, verde e azul; um novo comando de cor ou `Led off` encerra a animação.
 
 ## API
 
