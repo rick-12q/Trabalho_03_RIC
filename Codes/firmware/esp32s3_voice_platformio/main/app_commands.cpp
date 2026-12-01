@@ -78,10 +78,14 @@ void set_rgb_color(Devices &dev, va::RgbLed::Color color) {
 
 void start_rgb_dance(Devices &dev) {
     rgb_enabled = true;
-    if (dancing) return;
+    if (dance_handle != nullptr) {
+        dancing = true;
+        return;
+    }
     dancing = true;
-    if (xTaskCreate(dance_task, "rgb_dance", 2048, &dev, 3, &dance_handle) != pdPASS) {
+    if (xTaskCreate(dance_task, "rgb_dance", 3072, &dev, 3, &dance_handle) != pdPASS) {
         dancing = false;
+        dev.rgb.set(selected_color);
         ESP_LOGE(TAG, "Could not start RGB dance task");
     } else {
         ESP_LOGI(TAG, "RGB dance started");
