@@ -53,7 +53,7 @@ async function refresh(){
   $("windowGlow").style.opacity=s.led_state?".55":".12";
   const rgbColor=String(s.rgb_color||"off").toLowerCase();
   const rgbPalette={red:"#ff5555",green:"#52d68a",blue:"#579cff",off:"#85949d"};
-  const rgbHex=rgbPalette[rgbColor]||rgbPalette.off;
+  const rgbHex=rgbColor==="off"?(s.led_state?"#e8c46f":"#85949d"):(rgbPalette[rgbColor]||rgbPalette.off);
   const lampActive=!!s.led_state||rgbColor!=="off";
   $("lamp").classList.toggle("on",lampActive); $("lamp").classList.toggle("off",!lampActive);
   $("windowGlow").style.fill=rgbHex; $("windowGlow").style.opacity=lampActive?".55":".12";
@@ -150,7 +150,7 @@ async function handleSpeech(text){
  }
  const action=color!==null?`rgb_${color}`:state===true?"led_on":state===false?"led_off":"recognized";
  try{
-  await post("/api/events/voice",{device_id:currentStatus.device_id||"esp32-simulator-001",phrase:text,action});
+  await post("/api/events/voice",{device_id:currentStatus.device_id||"esp32-simulator-001",phrase:text,action,origin:"browser"});
   if(color!==null)await post("/api/commands",{command:"rgb",color,origin:"browser-voice"});
   else if(state!==null)await post("/api/commands",{command:"led",state,origin:"browser-voice"});
   await refresh();

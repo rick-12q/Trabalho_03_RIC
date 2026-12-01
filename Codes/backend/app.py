@@ -80,6 +80,7 @@ class VoiceEvent(BaseModel):
     device_id: str
     phrase: str
     action: str
+    origin: str = "device"
 
 @app.get("/", response_class=HTMLResponse)
 def home():
@@ -196,7 +197,7 @@ def ack(body: AckBody):
 def voice_event(body: VoiceEvent):
     action = body.action.lower()
     device = state["devices"].setdefault(body.device_id, {})
-    if body.device_id == active_id():
+    if body.origin == "device" and body.device_id == active_id():
         if action in {"rgb_off", "rgb_red", "rgb_green", "rgb_blue"}:
             state["rgb_color"] = action.removeprefix("rgb_")
             device["rgb_color"] = state["rgb_color"]
