@@ -32,3 +32,15 @@
 .rgb-choice.selected{border-color:#f2f7f8;box-shadow:0 0 0 3px #ffffff20,0 0 15px currentColor}
 .rgb-red{background:#ff5555;color:#ff5555}.rgb-green{background:#52d68a;color:#52d68a}.rgb-blue{background:#579cff;color:#579cff}
 .rgb-off{background:#29363e;color:#dce5e9;font-size:19px;line-height:1}
+
+/* LED RGB: animação sincronizada com o modo dance da placa */
+#lamp.dancing path:nth-of-type(2),
+#lamp.dancing circle,
+#windowGlow.dancing{
+  animation: rgbDanceColors .75s steps(1,end) infinite;
+}
+@keyframes rgbDanceColors{
+  0%,32%{fill:#ff3434;filter:drop-shadow(0 0 12px #ff3434)}
+  33%,65%{fill:#39e879;filter:drop-shadow(0 0 12px #39e879)}
+  66%,100%{fill:#438dff;filter:drop-shadow(0 0 12px #438dff)}
+}
