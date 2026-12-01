@@ -40,11 +40,10 @@ void dance_task(void *arg) {
     };
     size_t index = 0;
     while (dancing) {
-        dev->rgb.set(colors[index]);
+        if (dancing) dev->rgb.set(colors[index]);
         index = (index + 1) % 3;
         vTaskDelay(pdMS_TO_TICKS(250));
     }
-    dev->rgb.set(selected_color);
     dance_handle = nullptr;
     vTaskDelete(nullptr);
 }
