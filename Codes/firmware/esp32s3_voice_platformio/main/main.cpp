@@ -243,6 +243,10 @@ void send_telemetry() {
     cJSON_AddBoolToObject(root, "button_state", false);
     cJSON_AddBoolToObject(root, "led_state", devices_ptr->light.is_on());
     cJSON_AddStringToObject(root, "rgb_color", va::RgbLed::name(devices_ptr->rgb.color()));
+    cJSON_AddStringToObject(root, "rgb_selected_color", va::RgbLed::name(selected_rgb_color()));
+    cJSON_AddStringToObject(root, "rgb_mode", rgb_dance_active() ? "dance" :
+                            (devices_ptr->rgb.color() == va::RgbLed::Color::Off ? "off" : "solid"));
+    cJSON_AddBoolToObject(root, "led_state", devices_ptr->rgb.color() != va::RgbLed::Color::Off || rgb_dance_active());
 
     wifi_ap_record_t ap_info = {};
 
