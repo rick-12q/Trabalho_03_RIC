@@ -8,9 +8,33 @@
 #include <ArduinoJson.h>
 
 // ---------- CONFIGURE AQUI ----------
-const char* WIFI_SSID = "NOME_DA_REDE";
-const char* WIFI_PASSWORD = "SENHA_DA_REDE";
-const char* API_BASE_URL = "http://192.168.0.100:8000"; // IP do computador, nunca localhost
+const char* WIFI_SSID = "Laptop_Rick";
+const char* WIFI_PASSWORD = "Rick2006@";
+String API_BASE_URL;
+
+void connectWiFi() {
+    WiFi.mode(WIFI_STA);
+    WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+
+    Serial.print("Conectando ao Wi-Fi");
+
+    while (WiFi.status() != WL_CONNECTED) {
+        delay(500);
+        Serial.print(".");
+    }
+
+    Serial.println("\nWi-Fi conectado!");
+
+    IPAddress gateway = WiFi.gatewayIP();
+
+    API_BASE_URL = "http://" + gateway.toString() + ":8000";
+
+    Serial.print("IP do ESP32: ");
+    Serial.println(WiFi.localIP());
+
+    Serial.print("Gateway/API: ");
+    Serial.println(API_BASE_URL);
+}
 const char* DEVICE_ID = "esp32-001";
 
 constexpr int LED_PIN = 2;       // confirme o LED disponível na sua placa

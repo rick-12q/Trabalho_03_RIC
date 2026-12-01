@@ -122,8 +122,17 @@ void update_api_address_from_gateway() {
     ESP_LOGI(TAG, "Notebook/API address discovered from DHCP gateway: %s", api_base);
 }
 
-void wifi_event_handler(void *, esp_event_base_t base, int32_t id, void *) {
+
+void wifi_event_handler(void *, esp_event_base_t base, int32_t id, void *event_data) {
+
     if (base == WIFI_EVENT && id == WIFI_EVENT_STA_DISCONNECTED) {
+
+        auto *disconnect_info =
+            static_cast<wifi_event_sta_disconnected_t *>(event_data);
+
+        ESP_LOGE(TAG, "Wi-Fi disconnect reason: %d",
+                 disconnect_info ? disconnect_info->reason : -1);
+
         xEventGroupClearBits(wifi_events, WIFI_CONNECTED_BIT);
 
         ESP_LOGW(TAG, "Wi-Fi disconnected; retrying in 2 seconds");
@@ -135,17 +144,20 @@ void wifi_event_handler(void *, esp_event_base_t base, int32_t id, void *) {
     }
 
     if (base == IP_EVENT && id == IP_EVENT_STA_GOT_IP) {
+
         xEventGroupSetBits(wifi_events, WIFI_CONNECTED_BIT);
 
         update_api_address_from_gateway();
 
-        esp_netif_t *netif = esp_netif_get_handle_from_ifkey("WIFI_STA_DEF");
+        esp_netif_t *netif =
+            esp_netif_get_handle_from_ifkey("WIFI_STA_DEF");
+
         esp_netif_ip_info_t ip = {};
 
         if (netif && esp_netif_get_ip_info(netif, &ip) == ESP_OK) {
+
             char address[16] = {};
 
-            // Conversão de esp_ip4_addr_t para ip4_addr_t
             ip4_addr_t local_ip = {};
             local_ip.addr = ip.ip.addr;
 
@@ -155,6 +167,7 @@ void wifi_event_handler(void *, esp_event_base_t base, int32_t id, void *) {
         }
     }
 }
+
 
 void start_wifi_station() {
     ESP_ERROR_CHECK(esp_netif_init());

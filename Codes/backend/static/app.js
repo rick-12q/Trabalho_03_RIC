@@ -1,6 +1,9 @@
 const $ = (id) => document.getElementById(id);
 let voiceRecognition = null;
 let currentStatus = {};
+
+let sourceSelectionPending = false;
+let sourceInitialized = false;
 const api = async (path, options={}) => {
   const res = await fetch(path, {headers:{"Content-Type":"application/json"}, ...options});
   if (!res.ok) throw new Error(await res.text());
@@ -39,7 +42,10 @@ async function refresh(){
   $("temperature").textContent=fmt(s.temperature); $("humidity").textContent=fmt(s.humidity);
   $("pressure").textContent=fmt(s.pressure,1); updateHouseSensors(s);
   $("lastSeen").textContent=s.last_seen?`Atualizado ${new Date(s.last_seen).toLocaleTimeString("pt-BR")}`:"Aguardando dados";
-  $("sourceSelect").value=s.source; $("deviceName").textContent=s.device_id;
+  if (!sourceInitialized && !sourceSelectionPending) {
+    $("sourceSelect").value = s.source;
+    sourceInitialized = true;
+  } $("deviceName").textContent=s.device_id;
   $("deviceDetail").textContent=s.source==="simulator"?"Simulador local":"ESP32-S3 físico";
   $("ledToggle").classList.toggle("on",!!s.led_state); $("ledText").textContent=s.led_state?"Ligada":"Desligada";
   $("bulbIcon").style.color=s.led_state?"#e9bd69":"#85949d";
@@ -69,7 +75,36 @@ $("simButton").addEventListener("click",async()=>{
  try{await post("/api/simulator/button",{state:nextState});await refresh()}
  catch(e){alert("Não foi possível alterar o botão virtual: "+e.message)}
 });
-$("applySource").onclick=async()=>{await post("/api/source",{source:$("sourceSelect").value});await refresh()};
+$("sourceSelect").addEventListener("change", () => {
+  sourceSelectionPending = true;
+});
+
+$("applySource").onclick = async () => {
+  const selectedSource = $("sourceSelect").value;
+
+  try {
+    const result = await post("/api/source", {
+      source: selectedSource
+    });
+
+    currentStatus = result;
+
+    sourceSelectionPending = false;
+    sourceInitialized = true;
+
+    $("sourceSelect").value = result.source;
+
+    await refresh();
+
+  } catch (error) {
+    alert("Não foi possível alterar a fonte: " + error.message);
+
+    sourceSelectionPending = false;
+    sourceInitialized = false;
+
+    await refresh();
+  }
+};
 $("refreshStatus").onclick=refresh;$("refreshBtn").onclick=refresh;
 $("startSim").onclick=async()=>{await post("/api/simulator/start");await refresh()};
 $("stopSim").onclick=async()=>{await post("/api/simulator/stop");await refresh()};
