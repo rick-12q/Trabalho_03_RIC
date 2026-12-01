@@ -189,7 +189,8 @@ def create_command(body: CommandBody):
         d["rgb_color"] = state["rgb_color"]
         d["rgb_selected_color"] = state["rgb_selected_color"]
         d["rgb_mode"] = state["rgb_mode"]
-        d["led_state"] = state["rgb_color"] != "off" or state["rgb_mode"] == "dance"
+        state["led"] = state["rgb_color"] != "off" or state["rgb_mode"] == "dance"
+        d["led_state"] = state["led"]
         d["last_seen"] = now()
         cmd["status"] = "executed"
         cmd["executed_at"] = now()
@@ -286,7 +287,7 @@ async def simulator_loop():
                     humidity=round(52 + random.uniform(-2, 2), 1),
                     pressure=round(1012 + random.uniform(-1, 1), 1),
                     button_state=d.get("button_state", False),
-                    led_state=state["led"],
+                    led_state=state["rgb_color"] != "off" or state["rgb_mode"] == "dance",
                     rgb_color=state["rgb_color"],
                     rgb_selected_color=state["rgb_selected_color"],
                     rgb_mode=state["rgb_mode"],
