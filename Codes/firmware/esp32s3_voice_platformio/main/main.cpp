@@ -366,14 +366,15 @@ void network_task(void *) {
 
         const TickType_t now = xTaskGetTickCount();
 
-        if (now - last_telemetry >= pdMS_TO_TICKS(TELEMETRY_INTERVAL_MS)) {
-            last_telemetry = now;
-            send_telemetry();
-        }
-
+        // Prioriza comandos remotos para que a telemetria não atrase o acionamento.
         if (now - last_poll >= pdMS_TO_TICKS(COMMAND_POLL_INTERVAL_MS)) {
             last_poll = now;
             poll_backend_commands();
+        }
+
+        if (now - last_telemetry >= pdMS_TO_TICKS(TELEMETRY_INTERVAL_MS)) {
+            last_telemetry = now;
+            send_telemetry();
         }
 
         vTaskDelay(pdMS_TO_TICKS(25));
