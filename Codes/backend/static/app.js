@@ -103,7 +103,7 @@ async function refreshEvents(){
  const latestVoice=events.find(e=>e.phrase); $("lastVoice").textContent=latestVoice?`“${latestVoice.phrase}” · ${latestVoice.action}`:"Nenhum comando recebido.";
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-$("ledToggle").addEventListener("click",async()=>{try{await post("/api/actuators/led",{state:!currentStatus.led_state});await refresh()}catch(e){alert("Não foi possível enviar o comando: "+e.message)}});
+$("ledToggle").addEventListener("click",async()=>{try{const nextState=!currentStatus.led_state;await post("/api/actuators/led",{state:nextState});await new Promise(resolve=>setTimeout(resolve,400));await refresh()}catch(e){alert("Não foi possível enviar o comando: "+e.message)}});
 document.querySelectorAll("[data-rgb-color]").forEach(button=>button.addEventListener("click",async()=>{
  try{await post("/api/actuators/rgb",{color:button.dataset.rgbColor});await refresh()}
  catch(e){alert("Não foi possível alterar o LED RGB: "+e.message)}
