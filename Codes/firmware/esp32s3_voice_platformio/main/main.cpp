@@ -34,7 +34,7 @@ constexpr char DEVICE_ID[] = "esp32-001";
 constexpr int API_PORT = 8000;
 constexpr EventBits_t WIFI_CONNECTED_BIT = BIT0;
 constexpr uint32_t TELEMETRY_INTERVAL_MS = 3000;
-constexpr uint32_t COMMAND_POLL_INTERVAL_MS = 1200;
+constexpr uint32_t COMMAND_POLL_INTERVAL_MS = 200;
 
 EventGroupHandle_t wifi_events = nullptr;
 QueueHandle_t voice_events = nullptr;
