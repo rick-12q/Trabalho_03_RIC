@@ -228,6 +228,43 @@ def ack(body: AckBody):
         if c["command_id"] == body.command_id and c["device_id"] == body.device_id:
             c["status"] = "executed" if body.ok else "failed"
             c["ack_at"] = now()
+
+            # O ACK confirma que o ESP32 já aplicou o comando.
+            # Atualiza o estado imediatamente, sem esperar a próxima telemetria.
+            if body.ok:
+                device = state["devices"].setdefault(body.device_id, {})
+                command = c["command"]
+
+                if command == "led":
+                    if c["state"]:
+                        selected = device.get("rgb_selected_color", state["rgb_selected_color"])
+                        device["rgb_color"] = selected
+                        device["rgb_mode"] = "solid"
+                        device["led_state"] = True
+                    else:
+                        device["rgb_color"] = "off"
+                        device["rgb_mode"] = "off"
+                        device["led_state"] = False
+
+                elif command == "rgb":
+                    color = c["color"]
+                    if color != "off":
+                        device["rgb_selected_color"] = color
+                        state["rgb_selected_color"] = color
+                    device["rgb_color"] = color
+                    device["rgb_mode"] = "solid" if color != "off" else "off"
+                    device["led_state"] = color != "off"
+
+                elif command == "dance":
+                    device["rgb_mode"] = "dance"
+                    device["led_state"] = True
+
+                if body.device_id == active_id():
+                    state["rgb_color"] = device.get("rgb_color", state["rgb_color"])
+                    state["rgb_mode"] = device.get("rgb_mode", state["rgb_mode"])
+                    state["rgb_selected_color"] = device.get("rgb_selected_color", state["rgb_selected_color"])
+                    state["led"] = bool(device.get("led_state", False))
+
             return {"ok": True}
     raise HTTPException(404, "Comando não encontrado")
 
