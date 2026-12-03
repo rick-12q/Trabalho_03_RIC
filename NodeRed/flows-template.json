@@ -926,7 +926,7 @@
         "order": 3,
         "width": 3,
         "height": 2,
-        "passthru": true,
+        "passthru": false,
         "decouple": "false",
         "topic": "topic",
         "topicType": "msg",
